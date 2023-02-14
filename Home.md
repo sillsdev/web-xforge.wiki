@@ -1,3 +1,3 @@
-This wiki is intended for developers of Scripture Forge. For help using Scripture Forge, visit https://help.scriptureforge.org/en
+This wiki is intended for developers of Scripture Forge. For help using Scripture Forge, visit https://help.scriptureforge.org
 
 Use this wiki to explain development processes, how to run various tooling, etc.

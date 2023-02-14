@@ -14,6 +14,7 @@ Not all PRs have associated issues, so some steps may not always be relevant and
 10. If the pull request is approved, make sure the issue has been moved to "Ready to Test" in Jira, and that the issue has acceptance criteria. Also add the "ready to test" label to the pull request, if applicable.
 11. Monitor the issue in Jira and address any feedback from the test team. This may result in code changes that require moving the pull request and the issue further back in the process.
 12. Once the issue has passed testing, add the "testing complete" label in GitHub.
+13. Once the pull request is merged (whether you do it or not), make sure the Jira issue gets moved from "Testing Complete" to "Helps" or "Done". If it impacts the helps, make sure to add a comment explaining what has changed and what the impact may be.
 
 ## Reviewing a pull request
 1. Assign yourself to the pull request so it will be clear to others that someone is taking on the task of reviewing it. This assignment should be seen as tentative and you can remove yourself if the situation changes. If someone is on vacation or otherwise away from the project, it can serve as an indicator of which pull requests are likely to be abandoned while that person is gone.

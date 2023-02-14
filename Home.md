@@ -1,1 +1,1 @@
-Welcome to the web-xforge wiki!
+Use this wiki to explain development processes, how to run various tooling, etc.

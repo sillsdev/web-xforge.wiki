@@ -5,6 +5,7 @@ Use this wiki to explain development processes, how to run various tooling, etc.
 # Development
 
 - [[Development environment]]
+- [[Gitflow]]
 - [[Development process]]
 - [[Style guides]]
 - [[Components and layout]]

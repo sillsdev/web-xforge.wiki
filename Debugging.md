@@ -1,5 +1,3 @@
-## Debugging
-
 ### Run processes to attach to
 
 Run the frontend, such as with the following in its own Terminal tab. It will automatically re-compile when the code

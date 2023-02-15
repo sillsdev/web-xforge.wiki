@@ -14,5 +14,9 @@ Use this wiki to explain development processes, how to run various tooling, etc.
 - [[Unit tests]]
 - [[Testing]]
 - [[Backend development]]
+- [[Database]]
+- [[USX validation]]
+- [[Architecture and design]]
+
 
 

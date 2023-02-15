@@ -1,6 +1,3 @@
-
-## Linting and Formatting
-
 To check TypeScript for readability, maintainability, and functionality errors, and to check a few other files for
 proper formatting, run the following from the repo root, or just use VS Code with this project's recommended extensions.
 

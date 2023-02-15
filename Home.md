@@ -7,3 +7,4 @@ Use this wiki to explain development processes, how to run various tooling, etc.
 - [[Debugging]]
 - [[Linting and Formatting]]
 - [[Cleaning]]
+- [[.NET Performance Profiling]]

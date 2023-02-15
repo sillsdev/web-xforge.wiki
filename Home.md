@@ -4,4 +4,5 @@ Use this wiki to explain development processes, how to run various tooling, etc.
 
 # Development
 
-[[Debugging]]
+- [[Debugging]]
+- [[Linting and Formatting]]

@@ -4,9 +4,9 @@ Use this wiki to explain development processes, how to run various tooling, etc.
 
 # Development
 
-- [[Development Environment]]
+- [[Development environment]]
 - [[Production build]]
 - [[Debugging]]
-- [[Linting and Formatting]]
+- [[Linting and formatting]]
 - [[Cleaning]]
-- [[.NET Performance Profiling]]
+- [[.NET performance profiling]]

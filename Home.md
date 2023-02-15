@@ -11,3 +11,6 @@ Use this wiki to explain development processes, how to run various tooling, etc.
 - [[Linting and formatting]]
 - [[Cleaning]]
 - [[.NET performance profiling]]
+- [[Unit tests]]
+- [[Testing]]
+

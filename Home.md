@@ -5,6 +5,7 @@ Use this wiki to explain development processes, how to run various tooling, etc.
 # Development
 
 - [[Development Environment]]
+- [[Production build]]
 - [[Debugging]]
 - [[Linting and Formatting]]
 - [[Cleaning]]

@@ -5,6 +5,9 @@ Use this wiki to explain development processes, how to run various tooling, etc.
 # Development
 
 - [[Development environment]]
+- [[Development process]]
+- [[Style guides]]
+- [[Components and layout]]
 - [[Production build]]
 - [[Reference]]
 - [[Debugging]]

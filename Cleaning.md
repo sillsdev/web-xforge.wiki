@@ -6,7 +6,7 @@ After updating or switching branches, some of these cleaning steps may be helpfu
 find test src -name obj -print0 | xargs -0 rm -vrf
 # Clean .NET backend.
 dotnet clean
-# Install rts and frontend dependencies.
+# Install realtime server and frontend dependencies.
 cd src/RealtimeServer &&
   npm install &&
   cd ../SIL.XForge.Scripture/ClientApp &&

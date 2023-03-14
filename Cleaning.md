@@ -6,11 +6,11 @@ After updating or switching branches, some of these cleaning steps may be helpfu
 find test src -name obj -print0 | xargs -0 rm -vrf
 # Clean .NET backend.
 dotnet clean
-# Install package-lock versions of rts and frontend dependencies.
+# Install rts and frontend dependencies.
 cd src/RealtimeServer &&
-  npm ci &&
+  npm install &&
   cd ../SIL.XForge.Scripture/ClientApp &&
-  npm ci
+  npm install
 ```
 
 On Windows, replace the `find` command above with:

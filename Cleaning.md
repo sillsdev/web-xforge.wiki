@@ -3,7 +3,7 @@ After updating or switching branches, some of these cleaning steps may be helpfu
 
 ```bash
 # Delete obj directories left over from old .NET versions.
-find test src -name obj -print0 | xargs -0 xargs rm -vrf
+find test src -name obj -print0 | xargs -0 rm -vrf
 # Clean .NET backend.
 dotnet clean
 # Install package-lock versions of rts and frontend dependencies.

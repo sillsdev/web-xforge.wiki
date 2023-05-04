@@ -60,4 +60,4 @@ click **Debug All Tests**.
 
 Other debugging targets are available as well, such as targets that start running the frontend and/or backend. For example:
 
-- **Launch Chromium and debug the running frontend** (works with Chrome)
+- **Launch Chromium and debug the running frontend** (tested with Chrome)

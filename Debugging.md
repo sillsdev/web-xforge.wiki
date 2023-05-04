@@ -58,4 +58,6 @@ to end them in the Terminal.
 To debug backend tests, open a C# Tests file. In the code above the test, click **Debug Test**, or above the class,
 click **Debug All Tests**.
 
-Other debugging targets are available as well, such as targets that start running the frontend and/or backend.
+Other debugging targets are available as well, such as targets that start running the frontend and/or backend. For example:
+
+- **Launch Chromium and debug the running frontend** (works with Chrome)

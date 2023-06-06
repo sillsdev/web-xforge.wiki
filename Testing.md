@@ -43,8 +43,8 @@ When locally testing Scripture Forge, you can simulate being offline. A simple w
 Alternatively, you can pause operation of the realtime server, and then resume it, by sending SIGSTOP and SIGCONT. Interestingly, this does not make the broken cloud icon to appear in the frontend, but in the backend you may see instances of "Jering.Javascript.NodeJS.InvocationException: The Node invocation timed out after 60000ms".
 
 ```bash
-pkill --parent $(pgrep SIL.XForge.Scri) --full 'node -e module.exports' --signal SIGSTOP
-pkill --parent $(pgrep SIL.XForge.Scri) --full 'node -e module.exports' --signal SIGCONT
+pkill --parent $(pgrep SIL.XForge.Scri) node --signal SIGSTOP
+pkill --parent $(pgrep SIL.XForge.Scri) node --signal SIGCONT
 ```
 
 ### Tokens

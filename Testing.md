@@ -38,7 +38,9 @@ Please note that if your device goes to sleep or switches to the lock screen the
 
 ### Offline testing
 
-When locally testing Scripture Forge, you can simulate being offline. A simple way to do so would be to stop the backend dotnet application, which will also stop the realtime server.
+When locally testing Scripture Forge, you can simulate being offline. A simple way to do so would be to stop the backend dotnet application, which will also stop the realtime server. Unfortunately, Chromium does not support moving existing websocket connections offline as of 2023-06-07; see [bug 423246](https://bugs.chromium.org/p/chromium/issues/detail?id=423246).
+
+#### Pause RTS
 
 Alternatively, you can pause operation of the realtime server, and then resume it, by sending SIGSTOP and SIGCONT. Interestingly, this does not make the broken cloud icon to appear in the frontend, but in the backend you may see instances of "Jering.Javascript.NodeJS.InvocationException: The Node invocation timed out after 60000ms".
 
@@ -46,6 +48,24 @@ Alternatively, you can pause operation of the realtime server, and then resume i
 pkill --parent $(pgrep SIL.XForge.Scri) node --signal SIGSTOP
 pkill --parent $(pgrep SIL.XForge.Scri) node --signal SIGCONT
 ```
+
+#### Interrupt tunnel
+
+Another way to interrupt the realtime server connection is to connect by a tunnel and interrupt the tunnel. You can do this in Ubuntu by doing the following:
+Install socat:
+```bash
+sudo apt install socat
+```
+Modify `src/SIL.XForge.Scripture/ClientApp/src/environments/environment.ts` by changing 
+```diff
+-  realtimePort: 5003,
++  realtimePort: 15003,
+```
+Run socat:
+```bash
+socat tcp6-listen:15003,fork,reuseaddr tcp:[::1]:5003
+```
+Press Ctrl+C to kill `socat`, and interrupt the tunnel to realtime server. The SF frontend will show the broken cloud icon. Re-run `socat` to bring the connection back up.
 
 ### Tokens
 

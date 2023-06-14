@@ -2,3 +2,11 @@
 <img src="https://docs.google.com/drawings/d/e/2PACX-1vQjPZcXN0p9cZRf6cV8SRmjPMlQhwlFIH9GvSrYmbMcdK93NXVHFUhkm0LEEXcQKsSwdO6eRHbUpPtB/pub?w=959&amp;h=651" alt="SF and PT synchronization process">
 
 # Serval Sync Process
+The Serval Sync process involves the interactions between the texts collection (Local Data), sf_project_secrets collection (Sync Data), and Serval (Remote Data). The valid states for data being present in this system could be defined as:
+
+| Text Docs (Local Data) | Project Secrets (Sync Data) | Serval Data Files (Remote Data) | Sync State     |
+|------------------------|-----------------------------|---------------------------------|----------------|
+| Yes                    | Yes                         | Yes                             | Fully In Sync  |
+| No                     | No                          | No                              | Does Not Exist |
+| Yes                    | No                          | No                              | Not Yet Synced |
+| No                     | Yes                         | Yes                             | Text Deleted   |

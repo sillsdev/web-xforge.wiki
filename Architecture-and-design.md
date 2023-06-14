@@ -13,3 +13,5 @@ The Serval Sync process involves the interactions between the texts collection (
 
 The following is a simplified flowchart describing the sync process for text docs to Serval:
 ![image](https://github.com/sillsdev/web-xforge/assets/8665431/131de68f-2e5b-443a-aa66-bbd470ff653d)
+
+![sf-serval-diagram drawio](https://github.com/sillsdev/web-xforge/assets/7265309/5e1f79f3-d9d5-4430-af2d-55d7c4ed0267)

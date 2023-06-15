@@ -27,12 +27,17 @@ Clone the xforge git repository to access (and later receive updates to) the vag
 Run `vagrant up`. This will download, initialize, and run the development machine. The machine is about 7GB, so expect
 the download to take a while.
 
-In the guest development machine, take note of the `machine-instructions.txt` file on the desktop. Set local server
-secrets. Then do the following:
+Wait for the provisioning output from `vagrant up` to finish. In the guest development machine, check if there is a file on your Desktop called `warning-not-provisioned.txt`. If there is, follow the instructions in that file. 
+
+Have a look at the `machine-instructions.txt` file on the desktop. Set local server secrets. Then in a terminal, run the following to upgrade VS Code and other packages:
 
 ```shell
 sudo apt update
 sudo apt upgrade
+```
+
+Start Scripture Forge:
+```shell
 cd ~/src/web-xforge/src/SIL.XForge.Scripture
 dotnet run
 ```

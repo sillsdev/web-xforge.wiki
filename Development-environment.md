@@ -52,7 +52,7 @@ dotnet run
 
 If you want to start over with a fresh vagrant guest, you can do the following.
 
-* Run `vagrant box update` on the host computer to make sure you have the latest update to the vagrant basebox.
+* Run `vagrant box update` on the host computer, in the `web-xforge/deploy/vagrant/sfdev` directory, to make sure you have the latest update to the vagrant basebox.
 * Run `vagrant destroy` on the host computer to delete your vagrant guest computer and all its data.
 * Follow the instructions above to create a vagrant guest.
 

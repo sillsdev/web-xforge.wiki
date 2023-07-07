@@ -78,6 +78,8 @@ Add developer secrets. Ask another developer how to get these.
 
 In `src/SIL.XForge.Scripture/`, run `dotnet run`. Browse to `http://localhost:5000`.
 
+If you need to know the computer login password, it is "vagrant".
+
 #### Manual Setup
 
 Although this setup is specifically written for **Windows**, the steps could be used for any OS and only step 3 is a Windows specific link. The order below is not particulalry important.
@@ -103,4 +105,4 @@ On Windows, just put these off your root drive, e.g. `C:\var\lib\...`
 
 10. Add developer secrets. Ask another developer how to get these.
 11. Copy `/deploy/files/InternetSettings.xml` to `%localappdata%/Paratext93` or `~/.local/share/Paratext93/` on other systems. If you have installed Paratext 9.3, and completed the initial setup on first run, then this step will be taken care of for you.
-12. In `src/SIL.XForge.Scripture/`, run `dotnet run`. Browse to `http://localhost:5000`. If you need to know the user password, it is "vagrant".
+12. In `src/SIL.XForge.Scripture/`, run `dotnet run`. Browse to `http://localhost:5000`.

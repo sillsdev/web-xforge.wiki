@@ -5,7 +5,7 @@
   which needs to be running Ubuntu 16.04. This is the fastest method because development is not done in a virtual machine.
 - [Manual Setup](#manual-setup) This setup is specifically written for **Windows** but the steps could be used for any OS.
 
-#### Vagrant Development Machine
+# Vagrant Development Machine
 
 Install [VirtualBox](https://www.virtualbox.org/), [Vagrant](https://www.vagrantup.com/), and
 [git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git). To do this in Linux, run
@@ -44,7 +44,7 @@ dotnet run
 
 In the guest development machine, browse to http://localhost:5000/projects and log in.
 
-#### Local Linux Development Setup
+# Local Linux Development Setup
 
 Start by installing Git and Ansible:
 
@@ -80,7 +80,7 @@ In `src/SIL.XForge.Scripture/`, run `dotnet run`. Browse to `http://localhost:50
 
 If you need to know the computer login password, it is "vagrant".
 
-#### Manual Setup
+# Manual Setup
 
 Although this setup is specifically written for **Windows**, the steps could be used for any OS and only step 3 is a Windows specific link. The order below is not particulalry important.
 

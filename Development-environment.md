@@ -48,6 +48,14 @@ dotnet run
 
 * In the guest development machine, browse to http://localhost:5000/projects and log in. Launching Chromium may ask for the computer login password, which is "vagrant".
 
+## Re-create guest
+
+If you want to start over with a fresh vagrant guest, you can do the following.
+
+* Run `vagrant box update` on the host computer to make sure you have the latest update to the vagrant basebox.
+* Run `vagrant destroy` on the host computer to delete your vagrant guest computer and all its data.
+* Follow the instructions above to create a vagrant guest.
+
 # Local Linux Development Setup
 
 Start by installing Git and Ansible:

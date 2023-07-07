@@ -7,6 +7,8 @@
 
 # Vagrant Development Machine
 
+## Setup
+
 Install [VirtualBox](https://www.virtualbox.org/), [Vagrant](https://www.vagrantup.com/), and
 [git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git). To do this in Linux, run
 
@@ -24,25 +26,27 @@ Clone the xforge git repository to access (and later receive updates to) the vag
     git clone https://github.com/sillsdev/web-xforge
     cd web-xforge/deploy/vagrant/sfdev
 
-Run `vagrant up`. This will download, initialize, and run the development machine. The machine is about 7GB, so expect
-the download to take a while.
+## Create guest
 
-Wait for the provisioning output from `vagrant up` to finish. In the guest development machine, check if there is a file on your Desktop called `warning-not-provisioned.txt`. If there is, follow the instructions in that file. 
-
-Have a look at the `machine-instructions.txt` file on the desktop. Set local server secrets. Then in a terminal, run the following to upgrade VS Code and other packages:
+* Run `vagrant up`. This will download, initialize, and run the development machine. The machine is about 7GB, so expect the download to take a while.
+* Wait for the provisioning output from `vagrant up` to finish completely before doing anything in the guest.
+* In the guest development machine, check if there is a file on your Desktop called `warning-not-provisioned.txt`, indicating a problem. If there is, follow the instructions in that file. 
+* Have a look at the `machine-instructions.txt` file on the desktop. Set local server secrets. 
+* In a terminal, run the following to upgrade VS Code and other packages.
 
 ```shell
 sudo apt update
 sudo apt upgrade
 ```
 
-Start Scripture Forge:
+* Start Scripture Forge by running the following.
+
 ```shell
 cd ~/src/web-xforge/src/SIL.XForge.Scripture
 dotnet run
 ```
 
-In the guest development machine, browse to http://localhost:5000/projects and log in.
+* In the guest development machine, browse to http://localhost:5000/projects and log in. Launching Chromium may ask for the computer login password, which is "vagrant".
 
 # Local Linux Development Setup
 
@@ -77,8 +81,6 @@ ansible-playbook playbook_focal.yml --limit localhost -K
 Add developer secrets. Ask another developer how to get these.
 
 In `src/SIL.XForge.Scripture/`, run `dotnet run`. Browse to `http://localhost:5000`.
-
-If you need to know the computer login password, it is "vagrant".
 
 # Manual Setup
 

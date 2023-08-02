@@ -38,7 +38,7 @@ Clone the xforge git repository to access (and later receive updates to) the vag
 sudo apt update
 sudo apt upgrade
 ```
-
+* Reboot the VM to apply the updates
 * Start Scripture Forge by running the following.
 
 ```shell

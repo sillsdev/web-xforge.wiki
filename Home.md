@@ -11,6 +11,10 @@ Use this wiki to explain development processes, how to run various tooling, etc.
 - [[Debugging]]
 - [[.NET performance profiling]]
 
+# Deployment
+
+- [[Production build]]
+
 # Design and Coding Conventions
 
 - [[Style guides]]
@@ -43,7 +47,6 @@ Use this wiki to explain development processes, how to run various tooling, etc.
 
 - [[Branching strategy]]
 - [[Hotfix procedure]]
-- [[Production build]]
 - [[Pull request process]]
 
 

@@ -1,0 +1,114 @@
+# Running the Docker Container
+
+Scripture Forge has a Docker container, which can be used for running in a development environment.
+
+## Before You Begin
+ * Ensure that Docker is installed. The easiest way is with [Docker Desktop](https://www.docker.com/).
+ * If the MongoDB service is running on your computer, stop it:
+    * **Linux:** `sudo systemctl stop mongod`
+    * **Windows:** `sc stop mongodb`
+
+## Linux: Running from the command line
+1. Change to the `src/Docker` directory
+2. Build the container: `docker compose build`
+3. Start the container: `docker compose up`
+4. Shutdown the container by pressing Ctrl+C
+
+## Windows/Linux: Run from Visual Studio Code
+1. Run the task: docker-compose-up
+2. To debug .NET, use the "Docker .NET Attach (Preview)" configuration
+
+## Windows: Run from Visual Studio
+1. Change the project dropdown in the Visual Studio toolbar to: "Docker"
+3. Run: "Docker Compose"
+
+## Notes
+ * By default your user secrets will be imported into the container.
+ * Currently only debugging .NET code is supported. 
+ * The .override.yml file contains configuration that is loaded by default on developer machines to help the container run in a dev friendly way.
+ * This configuration has been tested on Windows 11 and Ubuntu 23.04 using the latest Docker Desktop, and Ubuntu 20.04 using Docker Engine.
+
+## To Do/Future Ideas
+ * Apple Silicon support (blocked by SIL.Machine dependency and maybe others)
+ * Separating the Node Frontend into a separate service (will require reworking the csproj targets).
+ * Node debugging support
+
+# End-to-end running on the Vagrant machine
+
+This Docker container will run on the Vagrant machine, but will require some initial setup and configuration to do so.
+
+## Initial Setup
+
+After starting the vagrant machine:
+```sh
+cd ~/src/web-xforge/deploy/vagranta/sfdev
+vagrant up
+````
+Ensure that the file "warning-not-provisioned.txt" file is no longer on the desktop, then in the virtual machine:
+
+## Setup and Configuration
+
+1. Click "Install Now" to the Software Updater dialog
+2. When the Updater has finished, click "Restart Now"
+3. Open a terminal and run (substituting values where enclosed in `{}` brackets):
+```sh
+# Update packages
+sudo apt update
+sudo apt upgrade -y
+sudo apt autoremove -y
+# Setup Git
+git config --global user.name "{my_name}"
+git config --global user.email "{my_email}"
+# Add Docker GPG key
+sudo install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+sudo chmod a+r /etc/apt/keyrings/docker.gpg
+# Add Docker repo
+echo \
+    "deb [arch="$(dpkg --print-architecture)" signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \
+    "$(. /etc/os-release && echo "$VERSION_CODENAME")" stable" | \
+    sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+# Install Docker
+sudo apt-get update
+sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+# Add vagrant user to docker group
+sudo groupadd -f docker
+sudo usermod -aG docker $USER
+newgrp docker
+# Test Docker
+docker run hello-world
+# Change to the branch
+cd ~/src/web-xforge
+git fetch --all
+git switch feature/SF-1910
+# Configure user secrets
+cd ~/src/web-xforge/src/SIL.XForge.Scripture
+dotnet user-secrets set "Auth:BackendClientSecret" "{backend_client_secret}"
+dotnet user-secrets set "Paratext:ClientId" "{paratext_client_id}"
+dotnet user-secrets set "Paratext:ClientSecret" "{paratext_client_secret}"
+dotnet user-secrets set "Paratext:ResourcePasswordHash" "{paratext_resource_password_hash}"
+dotnet user-secrets set "Paratext:ResourcePasswordBase64" "{paratext_resource_password_base64}"
+# Create debugger directory
+mkdir ~/.vsdbg
+```
+4. Reboot the vagrant machine (to apply the new docker group)
+5. Open a terminal and run:
+```sh
+# Stop Mongo
+sudo systemctl stop mongod
+# Build the Docker image
+cd ~/src/web-xforge/src/Docker
+docker compose build
+docker compose up
+```
+6. Open http://localhost:5000/ using a web browser, and log into Scripture Forge.
+7. Run Visual Studio Code and:
+    1. Open the folder "~/src/web-xforge"
+    2. Click "Yes, I trust the authors"
+    3. Click the Extensions button in the sidebar
+    4. In the Recommended list, click "Install" next to Docker
+    5. Next to the C# extension, click "Reload Required"
+    6. Click the Run and Debug button in the sidebar
+    7. Click the down arrow in the configuration selector and select "Docker .NET Attach (Preview)"
+    8. Click the Play button
+    9. Select the process "dotnet" from the dropdown that will appear at the top center of the window

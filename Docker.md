@@ -77,10 +77,6 @@ sudo usermod -aG docker $USER
 newgrp docker
 # Test Docker
 docker run hello-world
-# Change to the branch
-cd ~/src/web-xforge
-git fetch --all
-git switch feature/SF-1910
 # Configure user secrets
 cd ~/src/web-xforge/src/SIL.XForge.Scripture
 dotnet user-secrets set "Auth:BackendClientSecret" "{backend_client_secret}"

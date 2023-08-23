@@ -2,27 +2,49 @@ This wiki is intended for developers of Scripture Forge. For help using Scriptur
 
 Use this wiki to explain development processes, how to run various tooling, etc.
 
-# Development
+# Architecture
 
-- [[Development environment]]
-- [[Branching strategy]]
-- [[Development process]]
-- [[Pull request process]]
+- [[Architecture and design]]
+
+# Debugging and Diagnostics
+
+- [[Debugging]]
+- [[.NET performance profiling]]
+
+# Design and Coding Conventions
+
 - [[Style guides]]
 - [[Components and layout]]
-- [[Production build]]
-- [[Reference]]
-- [[Debugging]]
 - [[Linting and formatting]]
-- [[Cleaning]]
-- [[.NET performance profiling]]
-- [[Unit tests]]
-- [[Testing]]
-- [[Storybook]]
+
+# Development
+
 - [[Backend development]]
+- [[Development environment]]
+- [[Development process]]
+- [[Reference]]
+
+# Testing
+
+- [[Storybook]]
+- [[Testing]]
+- [[Unit tests]]
+
+# Tools and Tasks
+
 - [[Database]]
 - [[USX validation]]
-- [[Architecture and design]]
+
+# Troubleshooting
+
+- [[Cleaning]]
+
+# Versioning and Version Control
+
+- [[Branching strategy]]
+- [[Hotfix procedure]]
+- [[Production build]]
+- [[Pull request process]]
 
 
 

@@ -4,6 +4,7 @@ Scripture Forge has a Docker container, which can be used for running in a devel
 
 ## Before You Begin
  * Ensure that Docker is installed. The easiest way is with [Docker Desktop](https://www.docker.com/).
+ * Add developer secrets. Ask another developer how to get these.
  * If the MongoDB service is running on your computer, stop it:
     * **Linux:** `sudo systemctl stop mongod`
     * **Windows:** `sc stop mongodb`

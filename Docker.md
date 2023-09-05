@@ -38,6 +38,8 @@ Scripture Forge has a Docker container, which can be used for running in a devel
 
 This Docker container will run on the Vagrant machine, but will require some initial setup and configuration to do so.
 
+*Note: This is not something you will need to do, unless you use the vagrant image for development*
+
 ## Initial Setup
 
 After starting the vagrant machine:

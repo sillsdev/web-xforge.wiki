@@ -42,17 +42,20 @@ This Docker container will run on the Vagrant machine, but will require some ini
 
 ## Initial Setup
 
-After starting the vagrant machine:
-```sh
-cd ~/src/web-xforge/deploy/vagranta/sfdev
+Start the vagrant guest machine by running the following on your host:
+```bash
+cd web-xforge/deploy/vagrant/sfdev
 vagrant up
 ````
-Ensure that the file "warning-not-provisioned.txt" file is no longer on the desktop, then in the virtual machine:
+
+In the guest, ensure that the file "warning-not-provisioned.txt" file is no longer on the desktop.
 
 ## Setup and Configuration
 
-1. Click "Install Now" to the Software Updater dialog
-2. When the Updater has finished, click "Restart Now"
+In the vagrant guest, do the following.
+
+1. Click "Install Now" to the Software Updater dialog.
+2. When the Updater has finished, click "Restart Now".
 3. Open a terminal and run (substituting values where enclosed in `{}` brackets):
 ```sh
 # Update packages
@@ -87,7 +90,7 @@ dotnet user-secrets set "Paratext:ClientId" "{paratext_client_id}"
 dotnet user-secrets set "Paratext:ClientSecret" "{paratext_client_secret}"
 dotnet user-secrets set "Paratext:ResourcePasswordHash" "{paratext_resource_password_hash}"
 dotnet user-secrets set "Paratext:ResourcePasswordBase64" "{paratext_resource_password_base64}"
-# Create debugger directory
+# Create debugger directory (before it's created later with root ownership)
 mkdir ~/.vsdbg
 ```
 4. Reboot the vagrant machine (to apply the new docker group)
@@ -101,12 +104,13 @@ docker compose build
 docker compose up
 ```
 6. Open http://localhost:5000/ using a web browser, and log into Scripture Forge.
-7. Run Visual Studio Code and:
+7. Run Visual Studio Code.
+8. In Visual Studio Code, do the following.
     1. Open the folder "~/src/web-xforge"
     2. Click "Yes, I trust the authors"
     3. Click the Extensions button in the sidebar
     4. In the Recommended list, click "Install" next to Docker
-    5. Next to the C# extension, click "Reload Required"
+    5. Wait. Next to the C# extension, click "Reload Required"
     6. Click the Run and Debug button in the sidebar
     7. Click the down arrow in the configuration selector and select "Docker .NET Attach (Preview)"
     8. Click the Play button

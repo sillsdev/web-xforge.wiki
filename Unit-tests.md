@@ -77,6 +77,21 @@ You can filter the tests to compile and run by passing spec file names as argume
 src/SIL.XForge.Scripture/ClientApp/monitor-test-headless.sh some.component.spec.ts another.component.spec.ts
 ```
 
+#### Headless Unit Tests
+
+The unit tests for the Angular frontend can be run headlessly on Windows or Linux:
+
+```bash
+cd src/SIL.XForge.Scripture/ClientApp
+npm run test:gha
+```
+
+***NOTE:** Windows users may need to set the CHROMIUM_BIN environment variable first:*
+
+```bat
+set CHROMIUM_BIN=c:\Program Files\Google\Chrome\Application\chrome.exe
+```
+
 #### Debugging Unit Tests
 
 The best way to debug Angular unit tests is with Chrome/Chromium.

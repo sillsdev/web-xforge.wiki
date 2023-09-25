@@ -7,7 +7,7 @@ Microsoft .NET library [design guidelines](https://docs.microsoft.com/en-us/dotn
 
 In Scripture Forge TypeScript files, consider following this order in a class:
 1. public static fields
-1. @Input and @Output fields
+1. @Input, @Output, and @ViewChild fields
 1. public fields, private fields
 1. constructor
 1. getters and setters

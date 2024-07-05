@@ -109,6 +109,7 @@ Although this setup is specifically written for **Windows**, the steps could be 
 
 - `/var/lib/scriptureforge/sync/`
 - `/var/lib/scriptureforge/audio/`
+- `/var/lib/scriptureforge/training-data/`
 - `/var/lib/xforge/avatars/`
 
 On Windows, just put these off your root drive, e.g. `C:\var\lib\...`

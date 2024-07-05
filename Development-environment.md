@@ -99,9 +99,9 @@ Although this setup is specifically written for **Windows**, the steps could be 
 
    `git clone --recurse-submodules https://github.com/sillsdev/web-xforge`.
 
-3. Install [MongoDB v4](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-windows/) as a service
-4. Install [.Net SDK 6.0](https://dotnet.microsoft.com/download/dotnet/6.0)
-5. Install [Node v16](https://nodejs.org/en/download/)
+3. Install [MongoDB v7](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-windows/) as a service
+4. Install [.Net SDK 8.0](https://dotnet.microsoft.com/download/dotnet/8.0)
+5. Install [Node v18](https://nodejs.org/en/download/)
 6. Install [FFmpeg v4](https://ffmpeg.org/download.html) executable into the `C:\usr\bin\` directory.
 7. Install a developer editor, [VS Code](https://code.visualstudio.com/download) is recommended (the repo includes VS Code settings)
 8. Install [Mercurial v4.8](https://www.mercurial-scm.org/) (python 2) and copy contents into the `C:\usr\local\bin\` directory.

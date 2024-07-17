@@ -127,6 +127,6 @@ On Windows, just put these off your root drive, e.g. `C:\var\lib\...`
 
 10. Add developer secrets. Ask another developer how to get these.
 11. Copy `/deploy/files/InternetSettings.xml` to `%localappdata%/Paratext93` or `~/.local/share/Paratext93/` on other systems. If you have installed Paratext 9.3, and completed the initial setup on first run, then this step will be taken care of for you.
-1. Run `cd src/RealtimeServer` and `npm ci`
-1. Run `cd src/SIL.XForge.Scripture/ClientApp` and `npm ci`
+1. In `src/RealtimeServer`, run `npm ci`
+1. In `src/SIL.XForge.Scripture/ClientApp`, run `npm ci`
 12. In `src/SIL.XForge.Scripture/`, run `dotnet run`. Browse to `http://localhost:5000`.

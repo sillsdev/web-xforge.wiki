@@ -99,7 +99,18 @@ Although this setup is specifically written for **Windows**, the steps could be 
 
    `git clone --recurse-submodules https://github.com/sillsdev/web-xforge`.
 
-3. Install [MongoDB v7](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-windows/) as a service
+3. Install [MongoDB v7](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-windows/) as a service.
+
+   Modify the `mongod.cfg` file. The `net` section should use ipv6, as follows. Reboot before later running `dotnet run`.
+
+   ```
+   # network interfaces
+   net:
+     port: 27017
+     ipv6: true
+     bindIp: 127.0.0.1,::1
+   ```
+
 4. Install [.Net SDK 8.0](https://dotnet.microsoft.com/download/dotnet/8.0)
 5. Install [Node v18](https://nodejs.org/en/download/)
 6. Install [FFmpeg v4](https://ffmpeg.org/download.html) executable into the `C:\usr\bin\` directory.

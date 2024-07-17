@@ -101,7 +101,7 @@ Although this setup is specifically written for **Windows**, the steps could be 
 
 3. Install [MongoDB v7](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-windows/) as a service.
 
-   Modify the `mongod.cfg` file. The `net` section should use ipv6, as follows. Reboot before later running `dotnet run`.
+   Modify the `mongod.cfg` file. The `net` section should use ipv6, as follows. Reboot before running `dotnet run` in a later step.
 
    ```
    # network interfaces

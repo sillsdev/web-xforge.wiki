@@ -28,7 +28,7 @@ Clone the xforge git repository to access (and later receive updates to) the vag
 
 ## Create guest
 
-* Run `vagrant up`. This will download, initialize, and run the development machine. The machine is about 7GB, so expect the download to take a while.
+* Run `vagrant up`. This will download, initialize, and run the development machine. The machine is about 12GB, so expect the download to take a while.
 * Wait for the provisioning output from `vagrant up` to finish completely before doing anything in the guest.
 * In the guest development machine, check if there is a file on your Desktop called `warning-not-provisioned.txt`, indicating a problem. If there is, follow the instructions in that file. 
 * Have a look at the `machine-instructions.txt` file on the desktop. Set local server secrets. 

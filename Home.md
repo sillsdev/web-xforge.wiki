@@ -9,6 +9,7 @@ Use this wiki to explain development processes, how to run various tooling, etc.
 # Debugging and Diagnostics
 
 - [[Debugging]]
+- [[Debugging on another computer]]
 - [[.NET performance profiling]]
 
 # Deployment

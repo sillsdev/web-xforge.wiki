@@ -24,6 +24,6 @@ On macOS:
 1. Open Terminal
 2. Run:
 
-   `ssh -L 5000:localhost:5000 -L 5002:localhost:5002 -L 5003:localhost:5003 <your-windows-username>@<windows-ip>`
+   `ssh -L 5000:localhost:5000 -L 5003:localhost:5003 <your-windows-username>@<windows-ip>`
 
 You will now be able to access Scripture Forge from Safari on macOS, or Safari in the iOS Simulator running from Xcode.

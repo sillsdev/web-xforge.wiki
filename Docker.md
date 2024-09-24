@@ -31,8 +31,6 @@ Scripture Forge has a Docker container, which can be used for running in a devel
 
 ## To Do/Future Ideas
  * Apple Silicon support (blocked by SIL.Machine dependency and maybe others)
- * Separating the Node Frontend into a separate service (will require reworking the csproj targets).
- * Node debugging support
 
 # End-to-end running on the Vagrant machine
 

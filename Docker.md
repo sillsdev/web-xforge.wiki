@@ -25,10 +25,10 @@ Scripture Forge has a Docker container, which can be used for running in a devel
 
 ## Notes
  * By default your user secrets will be imported into the container.
+   * If you encounter issues with this, you may need to copy them from `~/.microsoft/usersecrets/4d0606c3-0fc7-4d76-b43b-236485004e81/secrets.json` to `/root/.microsoft/usersecrets/4d0606c3-0fc7-4d76-b43b-236485004e81/secrets.json`
  * Currently only debugging .NET code is supported. 
  * The .override.yml file contains configuration that is loaded by default on developer machines to help the container run in a dev friendly way.
  * This configuration has been tested on Windows 11 and Ubuntu 23.04 using the latest Docker Desktop, and Ubuntu 20.04 using Docker Engine.
- * If you are using your user secrets, you may need to copy them from `~/.microsoft/usersecrets/4d0606c3-0fc7-4d76-b43b-236485004e81/secrets.json` to `/root/.microsoft/usersecrets/4d0606c3-0fc7-4d76-b43b-236485004e81/secrets.json`
 
 ## To Do/Future Ideas
  * Apple Silicon support (blocked by SIL.Machine dependency and maybe others)

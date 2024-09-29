@@ -13,7 +13,7 @@ On Windows 11:
 7. Start OpenSSH SSH Server
 
 On Linux:
-* Install the openssh-server package and allow port 22 through your firewall
+* Install the openssh-server package and allow port 22 through your firewall. This is done on most distros automatically?
 
 **_Note down your workstation's IP address and start Scripture Forge before proceeding._**
 
@@ -28,7 +28,7 @@ On macOS:
 
 You will now be able to access Scripture Forge from Safari on macOS, or Safari in the iOS Simulator running from Xcode.
 
-## Ports Explanation
+## TCP/IP Port Explanation
  - **5000** Scripture Forge HTTP Server
  - **5003** Realtime Server
  - **4200** Angular Debugging

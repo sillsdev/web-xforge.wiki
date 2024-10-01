@@ -24,11 +24,12 @@ On macOS:
 1. Open Terminal
 2. Run:
 
-   `ssh -L 5000:localhost:5000 -L 5003:localhost:5003 -L 4200:localhost:4200 <your-windows-username>@<windows-ip>`
+   `ssh -L 5000:localhost:5000 -L 5003:localhost:5003 -L 4200:localhost:4200 -L 9320:localhost:9320 <your-windows-username>@<windows-ip>`
 
 You will now be able to access Scripture Forge from Safari on macOS, or Safari in the iOS Simulator running from Xcode.
 
 ## TCP/IP Port Explanation
+ - **4200** Angular Debugging
  - **5000** Scripture Forge HTTP Server
  - **5003** Realtime Server
- - **4200** Angular Debugging
+ - **9230** Node Debugging

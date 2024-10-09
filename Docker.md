@@ -30,8 +30,11 @@ Scripture Forge has a Docker container, which can be used for running in a devel
  * The .override.yml file contains configuration that is loaded by default on developer machines to help the container run in a dev friendly way.
  * This configuration has been tested on Windows 11 and Ubuntu 23.04 using the latest Docker Desktop, and Ubuntu 20.04 using Docker Engine.
 
-## To Do/Future Ideas
- * Apple Silicon support (blocked by SIL.Machine dependency and maybe others)
+## Troubleshooting
+ * Your Scripture Forge directory should be in a functional state before building the image. Follow the [[Cleaning]] instructions if the image is not building.
+ * If that fails, reset your Docker state:
+    1. Stop all docker containers.
+    2. Run `docker system prune -a` to delete all images.
 
 # End-to-end running on the Vagrant machine
 

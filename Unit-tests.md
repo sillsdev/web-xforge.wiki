@@ -120,3 +120,14 @@ by clicking the `Restart` button in the Debug toolbar.
 To run (or not to run) specific tests or fixtures, you can use the prefixes `f`ocus and e`x`clude, as in `fdescribe` or `fit` to run only the specified functions, or `xdescribe` and `xit` to skip running the specified functions (but all functions will still be built). To skip building extra tests, use the `--include` option when running `ng test`. See the [Angular CLI docs](https://angular.io/cli/test) for more info.
 
 See documentation for [running tests](https://github.com/angular/angular-cli/wiki/test) and [writing tests](https://angular.io/guide/testing#testing).
+
+#### Finding a test that is freezing your web browser
+
+Some web browsers, notably Safari, may freeze completely when executing a test. To find what that test is, list each test name that is executing by pasting this code into the top level of one of the *.spec.ts files:
+```ts
+jasmine.getEnv().addReporter({
+  specStarted: function(result) {
+    console.log('Running test: ' + result.fullName);
+  }
+});
+```

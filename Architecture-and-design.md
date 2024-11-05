@@ -15,3 +15,17 @@ The following is a simplified flowchart describing the sync process for text doc
 ![image](https://github.com/sillsdev/web-xforge/assets/8665431/131de68f-2e5b-443a-aa66-bbd470ff653d)
 
 ![sf-serval-diagram drawio](https://github.com/sillsdev/web-xforge/assets/7265309/92e144a8-240e-4102-a21d-b3c03c36bec6)
+
+# TCP/IP Ports Used
+
+The following ports are used by Scripture Forge, particularly on Development Environments:
+
+**`5000`** HTTP Port
+
+**`5001`** HTTPS Port
+
+**`5002`** Realtime Server port for .NET Backend (used by Jering)
+
+**`5003`** WS Port for ShareDB (used for ShareDB connections from port 5000)
+
+**`5005`** WSS Port for ShareDB (used for ShareDB connections from port 5001)

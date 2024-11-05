@@ -12,7 +12,7 @@ You can use http://localhost:5000/ without any additional configuration.
 
 ## iOS
 
-Logging into Scripture Forge via http://localhost:5000/ using BrowserStack Live on iOS fails because BrowserStack Live cannot access loclahost ditrectly, but must use bs-local.com, and the `auth0-spa-js` dependency requires a secure origin (see https://github.com/auth0/auth0-spa-js/blob/main/FAQ.md#why-do-i-get-auth0-spa-js-must-run-on-a-secure-origin).
+Logging into Scripture Forge via http://localhost:5000/ using BrowserStack Live on iOS fails because BrowserStack Live cannot access localhost directly, but must use bs-local.com, and the `auth0-spa-js` dependency requires a secure origin (see https://github.com/auth0/auth0-spa-js/blob/main/FAQ.md#why-do-i-get-auth0-spa-js-must-run-on-a-secure-origin).
 
 Instead, access Scripture Forge on iOS via https://bs-local.com:5001/
 

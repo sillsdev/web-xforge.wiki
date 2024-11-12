@@ -61,7 +61,8 @@ If you want to start over with a fresh vagrant guest, you can do the following.
 ```shell
 sudo apt update
 sudo apt install --assume-yes git ansible
-# Go to where you want to clone the repo
+# Go to where you want to clone the repo. In the below instructions, 
+# replace ~/code/web-xforge with the path to your cloned repo.
 mkdir --parents ~/code && cd ~/code
 git clone --recurse-submodules https://github.com/sillsdev/web-xforge
 ```
@@ -92,14 +93,13 @@ sudo sysctl -p
 
 Install mono devel for OmniSharp in VS Code.
 ```shell
-sudo apt --assume-yes install mono-complete
+sudo apt install --assume-yes mono-complete
 ```
 
 Run the following Ansible playbook to install additional development dependencies.
 
 ```bash
-cd web-xforge/deploy
-ansible-playbook playbook_focal.yml --limit localhost -K
+cd ~/code/web-xforge/deploy && ansible-playbook playbook_focal.yml --limit localhost -K
 ```
 
 Add developer secrets. Ask another developer how to get these.

@@ -63,13 +63,13 @@ Note that ansible 2.10.7 in Ubuntu 22.04 (jammy) is too old and will hang at "Ga
 ```shell
 sudo add-apt-repository --yes --update ppa:ansible/ansible
 sudo apt install --assume-yes git ansible
-# Go to where you want to clone the repo. In the below instructions, 
-# replace ~/code/web-xforge with the path to your cloned repo.
+```
+Go to where you want to clone the repo (eg `~/code`). In the instructions that follow, replace `~/code/web-xforge` with the path to your cloned repo. The `--recurse-submodules` is used to fetch many of the Ansible roles used by the Ansible playbooks in the deploy folder. If you've already cloned the repo without `--recurse-submodules`, run `git submodule update --init --recursive` to pull and initialize them.
+
+```shell
 mkdir --parents ~/code && cd ~/code
 git clone --recurse-submodules https://github.com/sillsdev/web-xforge
 ```
-
-The `--recurse-submodules` is used to fetch many of the Ansible roles used by the Ansible playbooks in the deploy folder. If you've already cloned the repo without `--recurse-submodules`, run `git submodule update --init --recursive` to pull and initialize them.
 
 Optionally install useful tools:
 ```shell

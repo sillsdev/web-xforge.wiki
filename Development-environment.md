@@ -1,12 +1,10 @@
-
 This page describes three ways to set up a development environment.
 
-- [Vagrant GUI Setup](#vagrant-gui-setup). Download and run a virtual machine that is already set up to run Scripture Forge, with dependencies and development tools.
-- [Local Linux Development Setup](#local-linux-development-setup). Everything is installed directly on your machine,
-  which needs to be running Ubuntu 16.04. This is the fastest method because development is not done in a virtual machine.
-- [Manual Setup](#manual-setup) This setup is specifically written for **Windows** but the steps could be used for any OS.
+- [Vagrant development machine](#Vagrant-development-machine). Download and run a virtual machine that is already set up to run Scripture Forge, with dependencies and development tools.
+- [Linux development setup](#Linux-development-setup). Prepare to develop Scripture Forge on Ubuntu Linux.
+- [Windows development setup](#Windows-development-setup) Prepare to develop Scripture Forge on Windows.
 
-# Vagrant Development Machine
+# Vagrant development machine
 
 ## Setup
 
@@ -59,34 +57,24 @@ If you want to start over with a fresh vagrant guest, you can do the following.
 
 # Linux development setup
 
-Note that ansible 2.10.7 in Ubuntu 22.04 (jammy) is too old and will hang at "Gathering facts". Use a newer ansible from the PPA.
-
-```shell
-sudo add-apt-repository --yes --update ppa:ansible/ansible
-sudo apt install --assume-yes git ansible
-```
 Go to where you want to clone the repo (eg `~/code`). In the instructions that follow, replace `~/code/web-xforge` with the path to your cloned repo. The `--recurse-submodules` is used to fetch many of the Ansible roles used by the Ansible playbooks in the deploy folder. If you've already cloned the repo without `--recurse-submodules`, run `git submodule update --init --recursive` to pull and initialize them.
 
 ```shell
+sudo apt install --assume-yes git
 mkdir --parents ~/code && cd ~/code
 git clone --recurse-submodules https://github.com/sillsdev/web-xforge
 ```
 
-Optionally install useful tools:
+Optionally install useful tools by doing the following. Chromium is useful for testing and debugging. The mono-complete package provides mono devel for OmniSharp in VS Code.
 ```shell
-sudo apt install --assume-yes ack ripgrep git-gui git-cola meld kdiff3
+sudo apt install --assume-yes ack ripgrep git-gui git-cola meld kdiff3 chromium-browser mono-complete
 sudo snap install code --classic
 sudo snap install paratext --beta
 sudo snap install paratextlite
-```
-
-Chromium is useful for testing and debugging.
-```shell
-sudo apt install --assume-yes chromium-browser
 sudo snap install chromium-ffmpeg
 ```
 
-Let VS Code, dotnet, etc watch lots of files.
+Let VS Code, dotnet, etc. watch lots of files.
 ```shell
 sudo tee --append /etc/sysctl.conf >/dev/null <<END
 fs.inotify.max_user_watches=10000000
@@ -95,15 +83,13 @@ END
 sudo sysctl -p
 ```
 
-Install mono devel for OmniSharp in VS Code.
+Run the Ansible playbook to install additional development dependencies. Ansible will prompt for your password for sudo. Note that ansible 2.10.7 in Ubuntu 22.04 (jammy) is too old and will hang at "Gathering facts". Use a newer ansible from the PPA.
+
 ```shell
-sudo apt install --assume-yes mono-complete
-```
-
-Run the following Ansible playbook to install additional development dependencies. Ansible will prompt for your password for sudo.
-
-```bash
-cd ~/code/web-xforge/deploy && ansible-playbook playbook_focal.yml --limit localhost --ask-become-pass
+sudo add-apt-repository --yes --update ppa:ansible/ansible
+sudo apt install --assume-yes ansible
+cd ~/code/web-xforge/deploy && 
+  ansible-playbook playbook_focal.yml --limit localhost --ask-become-pass
 ```
 
 Instruct SF to use mercurial in /usr/bin:
@@ -114,7 +100,7 @@ export HG_PATH=/usr/bin/hg
 
 Add developer secrets. Ask another developer how to get these.
 
-Install build dependencies.
+Install build dependencies. Run SF.
 ```shell
 cd ~/code/web-xforge && dotnet tool restore
 cd ~/code/web-xforge/src/RealtimeServer && npm ci

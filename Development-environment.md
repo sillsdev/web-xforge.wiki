@@ -57,7 +57,7 @@ If you want to start over with a fresh vagrant guest, you can do the following.
 * Run `vagrant destroy` on the host computer to delete your vagrant guest computer and all its data.
 * Follow the instructions above to create a vagrant guest.
 
-# Local Linux Development Setup
+# Linux development setup
 
 Note that ansible 2.10.7 in Ubuntu 22.04 (jammy) is too old and will hang at "Gathering facts". Use a newer ansible from the PPA.
 
@@ -124,12 +124,10 @@ cd ~/code/web-xforge/src/SIL.XForge.Scripture/ && dotnet run
 ```
 Browse to `http://localhost:5000`
 
-# Manual Setup
-
-Although this setup is specifically written for **Windows**, the steps could be used for any OS and only step 3 is a Windows specific link. The order below is not particulalry important.
+# Windows development setup
 
 1. Install `git`, e.g. [Git Kraken](https://www.gitkraken.com/download)
-2. Clone the repo from the command line including recursing submodules (feel free to clone with SSH instead of HTTPS):
+2. Clone the repo from the command line including recursing submodules:
 
    `git clone --recurse-submodules https://github.com/sillsdev/web-xforge`.
 
@@ -150,17 +148,15 @@ Although this setup is specifically written for **Windows**, the steps could be 
 6. Install [FFmpeg v4](https://ffmpeg.org/download.html) executable into the `C:\usr\bin\` directory.
 7. Install a developer editor, [VS Code](https://code.visualstudio.com/download) is recommended (the repo includes VS Code settings)
 8. Install [Mercurial v4.8](https://www.mercurial-scm.org/) (python 2) and copy contents into the `C:\usr\local\bin\` directory.
-9. Create folders owned by you. Check in the Ansible `deploy/dependencies.yml` for the valid list of folders. As of writing they were:
+9. Create the following folders, owned by you. You can check for an updated list of folders in `deploy/dependencies.yml`.
 
-- `/var/lib/scriptureforge/sync/`
-- `/var/lib/scriptureforge/audio/`
-- `/var/lib/scriptureforge/training-data/`
-- `/var/lib/xforge/avatars/`
-
-On Windows, just put these off your root drive, e.g. `C:\var\lib\...`
+- `C:/var/lib/scriptureforge/sync/`
+- `C:/var/lib/scriptureforge/audio/`
+- `C:/var/lib/scriptureforge/training-data/`
+- `C:/var/lib/xforge/avatars/`
 
 10. Add developer secrets. Ask another developer how to get these.
-11. Copy `/deploy/files/InternetSettings.xml` to `%localappdata%/Paratext93` or `~/.local/share/Paratext93/` on other systems. If you have installed Paratext 9.3, and completed the initial setup on first run, then this step will be taken care of for you.
+11. Copy `deploy/files/InternetSettings.xml` to `%localappdata%/Paratext95`. If you have installed Paratext 9, and completed the initial setup on first run, then this step may be taken care of for you.
 1. In `src/RealtimeServer`, run `npm ci`
 1. In `src/SIL.XForge.Scripture/ClientApp`, run `npm ci`
 12. In `src/SIL.XForge.Scripture/`, run `dotnet run`. Browse to `http://localhost:5000`.

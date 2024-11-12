@@ -58,8 +58,10 @@ If you want to start over with a fresh vagrant guest, you can do the following.
 
 # Local Linux Development Setup
 
+Note that ansible 2.10.7 in Ubuntu 22.04 (jammy) is too old and will hang at "Gathering facts". Use a newer ansible from the PPA.
+
 ```shell
-sudo apt update
+sudo add-apt-repository --yes --update ppa:ansible/ansible
 sudo apt install --assume-yes git ansible
 # Go to where you want to clone the repo. In the below instructions, 
 # replace ~/code/web-xforge with the path to your cloned repo.

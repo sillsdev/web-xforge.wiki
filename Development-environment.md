@@ -1,6 +1,7 @@
 
-- [Vagrant GUI Setup](#vagrant-gui-setup). A Vagrant box with xForge already installed is downloaded and set up on your
-  machine. This is the easiest and cleanest to setup.
+This page describes three ways to set up a development environment.
+
+- [Vagrant GUI Setup](#vagrant-gui-setup). Download and run a virtual machine that is already set up to run Scripture Forge, with dependencies and development tools.
 - [Local Linux Development Setup](#local-linux-development-setup). Everything is installed directly on your machine,
   which needs to be running Ubuntu 16.04. This is the fastest method because development is not done in a virtual machine.
 - [Manual Setup](#manual-setup) This setup is specifically written for **Windows** but the steps could be used for any OS.

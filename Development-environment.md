@@ -96,10 +96,10 @@ Install mono devel for OmniSharp in VS Code.
 sudo apt install --assume-yes mono-complete
 ```
 
-Run the following Ansible playbook to install additional development dependencies.
+Run the following Ansible playbook to install additional development dependencies. Ansible will prompt for your password for sudo.
 
 ```bash
-cd ~/code/web-xforge/deploy && ansible-playbook playbook_focal.yml --limit localhost -K
+cd ~/code/web-xforge/deploy && ansible-playbook playbook_focal.yml --limit localhost --ask-become-pass
 ```
 
 Add developer secrets. Ask another developer how to get these.

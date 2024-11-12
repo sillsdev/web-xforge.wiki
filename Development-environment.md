@@ -104,6 +104,12 @@ Run the following Ansible playbook to install additional development dependencie
 cd ~/code/web-xforge/deploy && ansible-playbook playbook_focal.yml --limit localhost --ask-become-pass
 ```
 
+Instruct SF to use mercurial in /usr/bin:
+```shell
+tee --append ~/.pam_environment <<< 'HG_PATH=/usr/bin/hg'
+export HG_PATH=/usr/bin/hg
+```
+
 Add developer secrets. Ask another developer how to get these.
 
 Install build dependencies.

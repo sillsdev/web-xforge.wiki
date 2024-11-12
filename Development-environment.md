@@ -74,6 +74,7 @@ git clone --recurse-submodules https://github.com/sillsdev/web-xforge
 Optionally install useful tools:
 ```shell
 sudo apt install --assume-yes ack ripgrep git-gui git-cola meld kdiff3
+sudo snap install code --classic
 sudo snap install paratext --beta
 sudo snap install paratextlite
 ```

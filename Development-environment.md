@@ -58,21 +58,42 @@ If you want to start over with a fresh vagrant guest, you can do the following.
 
 # Local Linux Development Setup
 
-Start by installing Git and Ansible:
-
 ```shell
-sudo add-apt-repository ppa:ansible/ansible
 sudo apt update
-sudo apt install -y git ansible
-```
-
-Now create a directory for installation and clone the repo:
-
-```shell
+sudo apt install --assume-yes git ansible
+# Go to where you want to clone the repo
+mkdir --parents ~/code && cd ~/code
 git clone --recurse-submodules https://github.com/sillsdev/web-xforge
 ```
 
 The `--recurse-submodules` is used to fetch many of the Ansible roles used by the Ansible playbooks in the deploy folder. If you've already cloned the repo without `--recurse-submodules`, run `git submodule update --init --recursive` to pull and initialize them.
+
+Optionally install useful tools:
+```shell
+sudo apt install --assume-yes ack ripgrep git-gui git-cola meld kdiff3
+sudo snap install paratext --beta
+sudo snap install paratextlite
+```
+
+Chromium is useful for testing and debugging.
+```shell
+sudo apt install --assume-yes chromium-browser
+sudo snap install chromium-ffmpeg
+```
+
+Let VS Code, dotnet, etc watch lots of files.
+```shell
+sudo tee --append /etc/sysctl.conf >/dev/null <<END
+fs.inotify.max_user_watches=10000000
+fs.inotify.max_user_instances=10000000
+END
+sudo sysctl -p
+```
+
+Install mono devel for OmniSharp in VS Code.
+```shell
+sudo apt --assume-yes install mono-complete
+```
 
 Change the variable `mongo_path: /var/lib/mongodb` in `deploy/vars/config_palaso.yml`. Set it to a location where MongoDB should store its databases.
 
@@ -88,7 +109,14 @@ ansible-playbook playbook_focal.yml --limit localhost -K
 
 Add developer secrets. Ask another developer how to get these.
 
-In `src/SIL.XForge.Scripture/`, run `dotnet run`. Browse to `http://localhost:5000`.
+```shell
+cd ~/code/web-xforge && dotnet tool restore
+cd ~/code/web-xforge/src/RealtimeServer && npm ci
+cd ~/code/web-xforge/src/SIL.XForge.Scripture/ClientApp && npm ci
+cd ~/code/web-xforge && dotnet build
+cd ~/code/web-xforge/src/SIL.XForge.Scripture/ && dotnet run
+```
+Browse to `http://localhost:5000`
 
 # Manual Setup
 

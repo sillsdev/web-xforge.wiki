@@ -67,7 +67,8 @@ git clone --recurse-submodules https://github.com/sillsdev/web-xforge
 
 Optionally install useful tools by doing the following. Chromium is useful for testing and debugging. The mono-complete package provides mono devel for OmniSharp in VS Code.
 ```shell
-sudo apt install --assume-yes ack ripgrep git-gui git-cola meld kdiff3 chromium-browser mono-complete
+sudo apt install --assume-yes \
+  ack ripgrep git-gui git-cola meld kdiff3 chromium-browser mono-complete
 sudo snap install code --classic
 sudo snap install paratext --beta
 sudo snap install paratextlite

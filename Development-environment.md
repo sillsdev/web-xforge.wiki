@@ -99,6 +99,31 @@ tee --append ~/.pam_environment <<< 'HG_PATH=/usr/bin/hg'
 export HG_PATH=/usr/bin/hg
 ```
 
+Configure MongoDB to listen on ipv6, to prevent error "MongoServerSelectionError: connect ECONNREFUSED ::1:27017", either using the command below, or manually performing what it describes in comments.
+```bash
+sudo python3 <<END
+# Edit file /etc/mongod.conf
+import re; file="/etc/mongod.conf"; data=open(file).read(); 
+# After line '  port: 27017', insert line '  ipv6: true'.
+data=re.sub(r'(port: 27017\n)', r'\1  ipv6: true\n', data); 
+# Append ',::1' to the bindIp line.
+data=re.sub(r'(bindIp: [\d.]+)', r'\1,::1', data); 
+open(file, 'w').write(data)
+END
+# Restart MongoDB using the changed configuration.
+sudo systemctl restart mongod.service
+```
+
+Modify the `mongod.cfg` file. The `net` section should use ipv6, as follows. Reboot before running `dotnet run` in a later step.
+
+   ```
+   # network interfaces
+   net:
+     port: 27017
+     ipv6: true
+     bindIp: 127.0.0.1,::1
+   ```
+
 Add developer secrets. Ask another developer how to get these.
 
 Install build dependencies. Run SF.

@@ -114,16 +114,6 @@ END
 sudo systemctl restart mongod.service
 ```
 
-Modify the `mongod.cfg` file. The `net` section should use ipv6, as follows. Reboot before running `dotnet run` in a later step.
-
-   ```
-   # network interfaces
-   net:
-     port: 27017
-     ipv6: true
-     bindIp: 127.0.0.1,::1
-   ```
-
 Add developer secrets. Ask another developer how to get these.
 
 Install build dependencies. Run SF.

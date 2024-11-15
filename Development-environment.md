@@ -100,7 +100,7 @@ export HG_PATH=/usr/bin/hg
 ```
 
 Configure MongoDB to listen on ipv6, to prevent error "MongoServerSelectionError: connect ECONNREFUSED ::1:27017", either using the command below, or manually performing what it describes in comments.
-```bash
+```python
 sudo python3 <<END
 # Edit file /etc/mongod.conf
 import re; file="/etc/mongod.conf"; data=open(file).read(); 

@@ -15,6 +15,11 @@ Scripture Forge has a Docker container, which can be used for running in a devel
 3. Start the container: `docker compose up`
 4. Shutdown the container by pressing Ctrl+C
 
+## Windows: Running from the command line
+1. Change to the `src/Docker` directory
+3. Build and run the container: `docker compose -f docker-compose.yml -f docker-compose.override.yml -f docker-compose.win.yml up -d --build`
+4. Shutdown the container by pressing Ctrl+C
+
 ## Windows/Linux: Run from Visual Studio Code
 1. Run the task: docker-compose-up
 2. To debug .NET, use the "Docker .NET Attach (Preview)" configuration

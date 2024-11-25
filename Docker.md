@@ -9,7 +9,7 @@ Scripture Forge has a Docker container, which can be used for running in a devel
     * **Linux:** `sudo systemctl stop mongod`
     * **Windows:** `sc stop mongodb`
 
-## Windows/Linux: Running from the command line
+## Linux: Running from the command line
 1. Change to the `src/Docker` directory
 2. Build the container: `docker compose build`
 3. Start the container: `docker compose up`

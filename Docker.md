@@ -17,8 +17,8 @@ Scripture Forge has a Docker container, which can be used for running in a devel
 
 ## Windows: Running from the command line
 1. Change to the `src/Docker` directory
-3. Build and run the container: `docker compose -f docker-compose.yml -f docker-compose.override.yml -f docker-compose.win.yml up -d --build`
-4. Shutdown the container by pressing Ctrl+C
+2. Build and run the container: `docker compose -f docker-compose.yml -f docker-compose.override.yml -f docker-compose.win.yml up -d --build`
+3. Shutdown the container by pressing Ctrl+C
 
 ## Windows/Linux: Run from Visual Studio Code
 1. Run the task: docker-compose-up
@@ -30,7 +30,7 @@ Scripture Forge has a Docker container, which can be used for running in a devel
 
 ## Notes
  * By default your user secrets will be imported into the container.
-   * If you encounter issues with this, you may need to copy them from `~/.microsoft/usersecrets/4d0606c3-0fc7-4d76-b43b-236485004e81/secrets.json` to `/root/.microsoft/usersecrets/4d0606c3-0fc7-4d76-b43b-236485004e81/secrets.json`
+   * If you encounter issues with this, you may need to copy them from `~/.microsoft/usersecrets/4d0606c3-0fc7-4d76-b43b-236485004e81/secrets.json` to `/root/.microsoft/usersecrets/4d0606c3-0fc7-4d76-b43b-236485004e81/secrets.json` on your computer (i.e. not into the Docker image).
  * Currently only debugging .NET code is supported. 
  * The .override.yml file contains configuration that is loaded by default on developer machines to help the container run in a dev friendly way.
  * This configuration has been tested on Windows 11 and Ubuntu 23.04 using the latest Docker Desktop, and Ubuntu 20.04 using Docker Engine.

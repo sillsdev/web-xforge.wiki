@@ -5,6 +5,7 @@ Use this wiki to explain development processes, how to run various tooling, etc.
 # Architecture
 
 - [[Architecture and design]]
+- [[Event Metric Logging]]
 
 # Debugging and Diagnostics
 

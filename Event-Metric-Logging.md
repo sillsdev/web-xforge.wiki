@@ -6,6 +6,13 @@ The event metric logging system is implemented via [Interceptors](https://autofa
 
 In most cases, the user identifier and project identifier will be retrieved from the `userId` and `projectId` function parameters (if present), but if these are not present, the correpsonding arguments will need to be specified.
 
+## Restrictions
+
+ - The class/interface that is to be intercepted must be`public`.
+   - However, if the class or interface cannot be `public`:
+      - Change the class or interface to `internal`
+      - Mark the assembly as: `[assembly: InternalsVisibleTo("DynamicProxyGenAssembly2")]`
+
 ## How to Log an Event
 
 This tutorial assumes that your class has an interface.

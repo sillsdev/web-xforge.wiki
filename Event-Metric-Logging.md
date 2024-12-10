@@ -65,15 +65,15 @@ Using `[LogEventMetric]` in an interface or class:
 [Intercept(typeof(EventMetricLogger))]
 public interface IMyService
 {
-    [LogEventMetric(Scope.Settings)]
+    [LogEventMetric(EventScope.Settings)]
     void ThisMethodWillBeLogged();
 
     void ThisMethodWillNot();
 
-    [LogEventMetric(Scope.Settings)]
+    [LogEventMetric(EventScope.Settings)]
     void ThisMethodUsesDefaultParameterNames(string userId, string projectId);
 
-    [LogEventMetric(Scope.Settings, nameof(curUserId), nameof(targetProjectId))]
+    [LogEventMetric(EventScope.Settings, nameof(curUserId), nameof(targetProjectId))]
     void ThisMethodUsesDifferentParameterNames(string curUserId, string targetProjectId);
 
     [LogEventMetric(EventScope.Sync, "syncConfig.UserId", "syncConfig.ProjectId")]

@@ -12,6 +12,7 @@ In most cases, the user identifier and project identifier will be retrieved from
    - However, if the class or interface cannot be `public`:
       - Change the class or interface to `internal`
       - Mark the assembly as: `[assembly: InternalsVisibleTo("DynamicProxyGenAssembly2")]`
+ - If you are using `[LogEventMetric]` on a function in a class (not an interface), that function will need to be `virtual`.
 
 ## How to Log an Event
 
@@ -66,7 +67,7 @@ Scopes are treated string values, and can be added as required. The name of the 
 
 ## Example Code
 
-Using `[LogEventMetric]` in an interface or class:
+Using `[LogEventMetric]` in an interface:
 
 ```cs
 [Intercept(typeof(EventMetricLogger))]
@@ -91,6 +92,17 @@ public interface IMyService
 Registering a class and interface for event metrics:
 ```cs
 containerBuilder.RegisterEventMetrics<IMyService, MyService>();
+```
+
+Using `[LogEventMetric]` in a class:
+
+```cs
+[Intercept(typeof(EventMetricLogger))]
+public class MyService
+{
+    [LogEventMetric(EventScope.Settings)]
+    public virtual void ThisMethodWillBeLogged() => ...
+}
 ```
 
 Registering a class which does not have an interface for event metrics:

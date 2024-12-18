@@ -90,7 +90,7 @@ Run the Ansible playbook to install additional development dependencies. Ansible
 sudo add-apt-repository --yes --update ppa:ansible/ansible
 sudo apt install --assume-yes ansible
 cd ~/code/web-xforge/deploy && 
-  ansible-playbook playbook_focal.yml --limit localhost --ask-become-pass
+  ansible-playbook playbook_focal.yml --limit localhost --diff --ask-become-pass
 ```
 
 Instruct SF to use mercurial in /usr/bin:

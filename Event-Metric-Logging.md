@@ -86,6 +86,9 @@ public interface IMyService
 
     [LogEventMetric(EventScope.Sync, "syncConfig.UserId", "syncConfig.ProjectId")]
     void ThisMethodUsesAnObject(SyncConfig syncConfiguration);
+
+    [LogEventMetric(EventScope.Settings, captureReturnValue: true)]
+    string ThisWillCaptureTheReturnVAlue(string userId, string projectId);
 }
 ```
 

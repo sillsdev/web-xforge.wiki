@@ -57,12 +57,12 @@ If you want to start over with a fresh vagrant guest, you can do the following.
 
 # Linux development setup
 
-Go to where you want to clone the repo (eg `~/code`). In the instructions that follow, replace `~/code/web-xforge` with the path to your cloned repo. The `--recurse-submodules` is used to fetch many of the Ansible roles used by the Ansible playbooks in the deploy folder. If you've already cloned the repo without `--recurse-submodules`, run `git submodule update --init --recursive` to pull and initialize them.
+Go to where you want to clone the repo (eg `~/code`). In the instructions that follow, replace `~/code/web-xforge` with the path to your cloned repo.
 
 ```shell
 sudo apt install --assume-yes git
 mkdir --parents ~/code && cd ~/code
-git clone --recurse-submodules https://github.com/sillsdev/web-xforge
+git clone https://github.com/sillsdev/web-xforge
 ```
 
 Optionally install useful tools by doing the following. Chromium is useful for testing and debugging. The mono-complete package provides mono devel for OmniSharp in VS Code.
@@ -90,7 +90,7 @@ Run the Ansible playbook to install additional development dependencies. Ansible
 sudo add-apt-repository --yes --update ppa:ansible/ansible
 sudo apt install --assume-yes ansible
 cd ~/code/web-xforge/deploy && 
-  ansible-playbook playbook_focal.yml --limit localhost --diff --ask-become-pass
+  ansible-playbook dev-server.playbook.yml --limit localhost --diff --ask-become-pass
 ```
 
 Instruct SF to use mercurial in /usr/bin:
@@ -99,7 +99,7 @@ tee --append ~/.pam_environment <<< 'HG_PATH=/usr/bin/hg'
 export HG_PATH=/usr/bin/hg
 ```
 
-Configure MongoDB to listen on ipv6, to prevent error "MongoServerSelectionError: connect ECONNREFUSED ::1:27017", either using the command below, or manually performing what it describes in comments.
+Configure MongoDB to listen on ipv6, to prevent error "MongoServerSelectionError: connect ECONNREFUSED ::1:27017", either using the command below, or manually performing what it describes in the below comments.
 ```python
 sudo python3 <<END
 # Edit file /etc/mongod.conf
@@ -118,20 +118,20 @@ Add developer secrets. Ask another developer how to get these.
 
 Install build dependencies. Run SF.
 ```shell
-cd ~/code/web-xforge && dotnet tool restore
-cd ~/code/web-xforge/src/RealtimeServer && npm ci
-cd ~/code/web-xforge/src/SIL.XForge.Scripture/ClientApp && npm ci
-cd ~/code/web-xforge && dotnet build
-cd ~/code/web-xforge/src/SIL.XForge.Scripture/ && dotnet run
+cd ~/code/web-xforge && dotnet tool restore &&
+  cd ~/code/web-xforge/src/RealtimeServer && npm ci &&
+  cd ~/code/web-xforge/src/SIL.XForge.Scripture/ClientApp && npm ci &&
+  cd ~/code/web-xforge && dotnet build &&
+  cd ~/code/web-xforge/src/SIL.XForge.Scripture/ && dotnet run
 ```
 Browse to `http://localhost:5000`
 
 # Windows development setup
 
 1. Install `git`, e.g. [Git Kraken](https://www.gitkraken.com/download)
-2. Clone the repo from the command line including recursing submodules:
+2. Clone the repo:
 
-   `git clone --recurse-submodules https://github.com/sillsdev/web-xforge`.
+   `git clone https://github.com/sillsdev/web-xforge`
 
 3. Install [MongoDB v7](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-windows/) as a service.
 
@@ -148,7 +148,7 @@ Browse to `http://localhost:5000`
 4. Install [.Net SDK 8.0](https://dotnet.microsoft.com/download/dotnet/8.0)
 5. Install [Node v18](https://nodejs.org/en/download/)
 6. Install [FFmpeg v4](https://ffmpeg.org/download.html) executable into the `C:\usr\bin\` directory.
-7. Install a developer editor, [VS Code](https://code.visualstudio.com/download) is recommended (the repo includes VS Code settings)
+7. Install a developer editor. [VS Code](https://code.visualstudio.com/download) is recommended (the repo includes VS Code settings).
 8. Install [Mercurial v4.8](https://www.mercurial-scm.org/) (python 2) and copy contents into the `C:\usr\local\bin\` directory.
 9. Create the following folders, owned by you. You can check for an updated list of folders in `deploy/dependencies.yml`.
 
@@ -158,7 +158,7 @@ Browse to `http://localhost:5000`
 - `C:/var/lib/xforge/avatars/`
 
 10. Add developer secrets. Ask another developer how to get these.
-11. Copy `deploy/files/InternetSettings.xml` to `%localappdata%/Paratext95`. If you have installed Paratext 9, and completed the initial setup on first run, then this step may be taken care of for you.
+11. Copy `deploy/files/InternetSettings.xml` to `%localappdata%/Paratext95`. If you have installed Paratext 9, and completed the initial setup on Paratext's first run, then this step may be taken care of for you.
 1. In `src/RealtimeServer`, run `npm ci`
 1. In `src/SIL.XForge.Scripture/ClientApp`, run `npm ci`
 12. In `src/SIL.XForge.Scripture/`, run `dotnet run`. Browse to `http://localhost:5000`.

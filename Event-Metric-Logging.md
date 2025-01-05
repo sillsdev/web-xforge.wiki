@@ -59,7 +59,9 @@ Task<string> SyncAsync(SyncConfig syncConfiguration);
 containerBuilder.RegisterEventMetrics<ISyncService, SyncService>();
 ```
 
-5. After running the application and executing the method that logs the event metric, check the `event_metrics` colleciton in MongoDb for you logged event metric.
+5. Add the name of the function being logged, and description of it to the TypeScript function `getEventType()` in `EventMetricsLogComponent.ts`.
+
+6. After running the application and executing the method that logs the event metric, check the `event_metrics` collection in MongoDB for your logged event metric.
 
 ## Adding Scopes
 

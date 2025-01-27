@@ -12,6 +12,7 @@ Use this wiki to explain development processes, how to run various tooling, etc.
 - [[Debugging]]
 - [[Debugging on another computer]]
 - [[.NET performance profiling]]
+- [[Debugging Node.JS]]
 
 # Deployment
 

@@ -8,7 +8,7 @@ You can enable debugging of the Realtime Server by adding the following entry to
 "node-options": "--inspect=9230"
 ```
 
-Then, open chrome://inspect in your browser, and click "Open dedicated DevTools for Node".
+Then, open [chrome://inspect](chrome://inspect) in your browser, and click "Open dedicated DevTools for Node".
 
 # QA/Production
 

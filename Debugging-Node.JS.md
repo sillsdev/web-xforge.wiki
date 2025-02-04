@@ -8,6 +8,8 @@ You can enable debugging of the Realtime Server by adding the following entry to
 "node-options": "--inspect=9230"
 ```
 
+Then, open chrome://inspect in your browser, and click "Open dedicated DevTools for Node".
+
 # QA/Production
 
 On QA and production, you are limited to generating heap snapshots and CPU profiles for 30 seconds at a time.

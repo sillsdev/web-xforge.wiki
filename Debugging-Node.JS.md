@@ -21,7 +21,7 @@ On QA and production, you are limited to generating heap snapshots and CPU profi
    
    _**Note:** Make sure you are sending it to the node process - sending `USR2` to the dotnet process will restart the .NET application._
 
-Wait up to a minute for the heap snapshot and CPU profile to be generated.
+3. Wait up to a minute for the heap snapshot and CPU profile to be generated.
 
 These will be created in the `app` directory, and named:
 

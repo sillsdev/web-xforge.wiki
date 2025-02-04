@@ -17,7 +17,7 @@ On QA and production, you are limited to generating heap snapshots and CPU profi
 **Generating a heap snapshot and CPU profile:**
 
 1. Get the process id of node: `ps aux | grep node`
-2. Send the USR2 signal to the node process: `kill -USR2 {process_id_here}`
+2. Send the USR2 signal to the node process: `sudo kill -USR2 {process_id_here}`
    
    _**Note:** Make sure you are sending it to the node process - sending `USR2` to the dotnet process will restart the .NET application._
 

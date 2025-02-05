@@ -14,6 +14,8 @@ Then, open [chrome://inspect](chrome://inspect) in your browser, and click "Open
 
 On QA and production, you are limited to generating heap snapshots and CPU profiles for 30 seconds at a time.
 
+_**Warning:** This will result in a temporary outage of the realtime server while the snapshot is generated!_
+
 **Generating a heap snapshot and CPU profile:**
 
 1. Get the process id of node: `ps aux | grep node`

@@ -18,16 +18,13 @@ _**Warning:** This will result in a temporary outage of the realtime server whil
 
 **Generating a heap snapshot and CPU profile:**
 
-1. Get the process id of node: `ps aux | grep node`
-2. Send the USR2 signal to the node process: `sudo kill -USR2 {process_id_here}`
-   
-   _**Note:** Make sure you are sending it to the node process - sending `USR2` to the dotnet process will restart the .NET application._
+1. `sudo pkill --signal USR2 node`
 
-3. Wait up to a minute for the heap snapshot and CPU profile to be generated.
+2. Wait up to a minute for the heap snapshot and CPU profile to be generated.
 
 These will be created in the `app` directory, and named:
 
-* scriptureforge.heapsnapshot
-* profile.cpuprofile
+* `scriptureforge.heapsnapshot`
+* `profile.cpuprofile`
 
 Download them via SCP once created.

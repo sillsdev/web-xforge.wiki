@@ -12,5 +12,5 @@ Within the home pages:
 
 - The file `src/SIL.XForge.Scripture/wwwroot/css/sf.min.css` is used to style all the home pages (those served by the
   C# back end) and is generated and checked in to version control. To updated it, install the VS Code extension
-  "ritwickdey.live-sass", which can watch and re-generate it upon changes to `wwwroot/scss` files, or manually with
+  "glenn2223.live-sass", which can watch and re-generate it upon changes to `wwwroot/scss` files, or manually with
   "Compile Sass" from the VS Code Command Palette.

@@ -41,7 +41,7 @@ sudo apt upgrade
 * Start Scripture Forge by running the following.
 
 ```shell
-cd ~/src/web-xforge/src/SIL.XForge.Scripture
+cd ~/code/web-xforge/src/SIL.XForge.Scripture
 dotnet run
 ```
 

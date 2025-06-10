@@ -8,6 +8,8 @@ This page describes three ways to set up a development environment.
 
 ## Setup
 
+If you have trouble, make sure that virtualization is enabled ([[Enable virtualization]]) in your BIOS/UEFI.
+
 Install [VirtualBox](https://www.virtualbox.org/), [Vagrant](https://www.vagrantup.com/), and
 [git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git). To do this in Linux, run
 

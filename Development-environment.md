@@ -62,6 +62,16 @@ cat ~/.vagrant.d/boxes/marksvc-VAGRANTSLASH-sfdev/metadata_url
 echo -n "https://vagrantcloud.com/api/v2/vagrant/marksvc/sfdev" > ~/.vagrant.d/boxes/marksvc-VAGRANTSLASH-sfdev/metadata_url
 ```
 
+### Checking guest version
+
+Running `vagrant box update` on the host reports on the vagrant box version. You can also check by running `cat ~/machine-info.txt` inside the vagrant guest machine, which might show some content like
+
+```
+Vagrant base box information
+Name: sfdev
+Version: 1.2.0
+```
+
 # Linux development setup
 
 Go to where you want to clone the repo (eg `~/code`). In the instructions that follow, replace `~/code/web-xforge` with the path to your cloned repo.

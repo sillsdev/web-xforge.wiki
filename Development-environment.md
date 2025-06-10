@@ -30,14 +30,14 @@ Clone the xforge git repository to access (and later receive updates to) the vag
 * Run `vagrant up`. This will download, initialize, and run the development machine. The machine is about 12GB, so expect the download to take a while.
 * Wait for the provisioning output from `vagrant up` to finish completely before doing anything in the guest.
 * In the guest development machine, check if there is a file on your Desktop called `warning-not-provisioned.txt`, indicating a problem. If there is, follow the instructions in that file. 
-* Have a look at the `machine-instructions.txt` file on the desktop. Set local server secrets. 
-* In a terminal, run the following to upgrade VS Code and other packages.
+* In the guest, have a look at the `machine-instructions.txt` file on the desktop. Set local server secrets. 
+* In the guest, launch a terminal and run the following to upgrade VS Code and other packages.
 
 ```shell
 sudo apt update
 sudo apt upgrade
 ```
-* Reboot the VM to apply the updates
+* Reboot the VM to fully apply security updates.
 * Start Scripture Forge by running the following.
 
 ```shell
@@ -45,7 +45,7 @@ cd ~/code/web-xforge/src/SIL.XForge.Scripture
 dotnet run
 ```
 
-* In the guest development machine, browse to http://localhost:5000/projects and log in. Launching Chromium may ask for the computer login password, which is "vagrant".
+* In the guest, browse to http://localhost:5000/projects and log in. Launching Chromium may ask for the computer login password, which is "vagrant".
 
 ## Re-create guest
 
@@ -55,7 +55,7 @@ If you want to start over with a fresh vagrant guest, you can do the following.
 * Run `vagrant destroy` on the host computer to delete your vagrant guest computer and all its data.
 * Follow the instructions above to create a vagrant guest.
 
-Note that in early 2025 some changes to vagrant servers may require a settings change to a file on your host computer. If you have trouble updating your vagrant box, first use these commands to re-write a configuration file's content with no newline at the end of the file, which is important. The first command, `cat` is just to check what the file's content is before we overwrite it. (TODO: What are the equivalent commands in Windows?)
+Note that in early 2025 some changes to vagrant servers may require a settings change to a file on your host computer. If you have trouble updating your vagrant box, first use these commands on your host to re-write a configuration file's content with no newline at the end of the file, which is important. The first command, `cat` is just to check what the file's content is before we overwrite it. (TODO: What are the equivalent commands in Windows?)
 
 ```bash
 cat ~/.vagrant.d/boxes/marksvc-VAGRANTSLASH-sfdev/metadata_url

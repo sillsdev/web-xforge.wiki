@@ -55,6 +55,13 @@ If you want to start over with a fresh vagrant guest, you can do the following.
 * Run `vagrant destroy` on the host computer to delete your vagrant guest computer and all its data.
 * Follow the instructions above to create a vagrant guest.
 
+Note that in early 2025 some changes to vagrant servers may require a settings change to a file on your host computer. If you have trouble updating your vagrant box, first use these commands to re-write a configuration file's content with no newline at the end of the file, which is important. The first command, `cat` is just to check what the file's content is before we overwrite it. (TODO: What are the equivalent commands in Windows?)
+
+```bash
+cat ~/.vagrant.d/boxes/marksvc-VAGRANTSLASH-sfdev/metadata_url
+echo -n "https://vagrantcloud.com/api/v2/vagrant/marksvc/sfdev" > ~/.vagrant.d/boxes/marksvc-VAGRANTSLASH-sfdev/metadata_url
+```
+
 # Linux development setup
 
 Go to where you want to clone the repo (eg `~/code`). In the instructions that follow, replace `~/code/web-xforge` with the path to your cloned repo.

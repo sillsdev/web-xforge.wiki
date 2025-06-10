@@ -1,4 +1,4 @@
-If `vagrant box update` on your host will not work due to proxy or other network trouble, the following may be successful to update the vagrant box.
+If re-creating ([[Development-environment#re-create-guest]]) the vagrant guest using `vagrant box update` on your host will not work due to proxy or other network trouble, the following may be successful to update the vagrant box.
 
 # Download box manually
 

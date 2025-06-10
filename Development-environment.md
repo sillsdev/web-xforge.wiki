@@ -31,13 +31,16 @@ Clone the xforge git repository to access (and later receive updates to) the vag
 * Wait for the provisioning output from `vagrant up` to finish completely before doing anything in the guest.
 * In the guest development machine, check if there is a file on your Desktop called `warning-not-provisioned.txt`, indicating a problem. If there is, follow the instructions in that file. 
 * In the guest, have a look at the `machine-instructions.txt` file on the desktop. Set local server secrets. 
-* In the guest, launch a terminal and run the following to upgrade VS Code and other packages.
+* Install security and VS Code updates in the guest by doing the following. Either click "Install Now" on the "Software Updater" dialog and wait for it to start, or launch a terminal and run the following commands. The vagrant password is "vagrant".
 
 ```shell
 sudo apt update
 sudo apt upgrade
 ```
-* Reboot the VM to fully apply security updates.
+
+When installing updates, if asked "Add Microsoft apt repository for Visual Studio Code?", you can leave it selected. If asked "GRUB install devices", you can select "/dev/sda2 (.. MB; /boot/efi)..". When asked "Continue without installing GRUB?", you can select the checkbox.
+
+* Reboot the guest to finish applying security updates.
 * Start Scripture Forge by running the following.
 
 ```shell

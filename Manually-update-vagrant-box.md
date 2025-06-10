@@ -1,8 +1,8 @@
-If `vagrant box update` will not work due to proxy or other network trouble, the following may be successful to update the vagrant box.
+If `vagrant box update` on your host will not work due to proxy or other network trouble, the following may be successful to update the vagrant box.
 
 # Download box manually
 
-Use `curl` to download the box. This command can be re-run to resume a download that has failed partway through.
+Use `curl` to download the box on your host. This command can be re-run to resume a download that has failed partway through.
 
 ```bash
 curl --continue-at - --location --fail --show-error --output marksvc-sfdev-1.2.0.box \

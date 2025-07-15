@@ -18,7 +18,7 @@ _**Warning:** This will result in a temporary outage of the realtime server whil
 
 **Generating a heap snapshot and CPU profile:**
 
-1. `sudo pkill --signal USR2 --full 'node -e'`
+1. `sudo pkill --signal USR2 --full  'node.*5002'`
 
 2. Wait up to a minute for the heap snapshot and CPU profile to be generated.
 

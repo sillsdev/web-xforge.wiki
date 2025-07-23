@@ -35,20 +35,27 @@ Clone the xforge git repository to access (and later receive updates to) the vag
 * In the guest, have a look at the `machine-instructions.txt` file on the desktop. Set local server secrets. 
 * Install security and VS Code updates in the guest by doing the following. Either click "Install Now" on the "Software Updater" dialog and wait for it to start, or launch a terminal and run the following commands. The vagrant password is "vagrant".
 
-```shell
-sudo apt update
-sudo apt upgrade
-```
+  ```shell
+  sudo apt update &&
+    sudo apt upgrade
+  ```
 
-When installing updates, if asked "Add Microsoft apt repository for Visual Studio Code?", you can leave it selected. If asked "GRUB install devices", you can select "/dev/sda2 (.. MB; /boot/efi)..". When asked "Continue without installing GRUB?", you can select the checkbox.
+  When installing updates, if asked "Add Microsoft apt repository for Visual Studio Code?", you can leave it selected. If asked "GRUB install devices", you can select "/dev/sda2 (.. MB; /boot/efi)..". When asked "Continue without installing GRUB?", you can select the checkbox.
 
 * Reboot the guest to finish applying security updates.
+* Apply any recent development environment changes by running
+
+  ```shell
+  cd ~/code/web-xforge/deploy && 
+    ansible-playbook dev-server.playbook.yml --limit localhost --diff
+  ```
+
 * Start Scripture Forge by running the following.
 
-```shell
-cd ~/code/web-xforge/src/SIL.XForge.Scripture
-dotnet run
-```
+  ```shell
+  cd ~/code/web-xforge/src/SIL.XForge.Scripture &&
+    dotnet run
+  ```
 
 * In the guest, browse to http://localhost:5000/projects and log in. Launching Chromium may ask for the computer login password, which is "vagrant".
 
@@ -57,10 +64,12 @@ dotnet run
 If you want to start over with a fresh vagrant guest, you can do the following.
 
 * Update the git repository on your host, such as by doing the following in the web-xforge repository directory on your host:
-```bash
-git checkout master
-git pull --ff-only
-```
+
+  ```bash
+  git checkout master
+  git pull --ff-only
+  ```
+
 * Run `vagrant box update` on the host computer, in the `web-xforge/deploy/vagrant/sfdev` directory, to make sure you have the latest update to the vagrant box. Consider page [[Manually-update-vagrant-box]] if you have network trouble with this command.
 * Run `vagrant destroy` on the host computer to delete your vagrant guest computer and all its data.
 * Follow the instructions above to create a vagrant guest.

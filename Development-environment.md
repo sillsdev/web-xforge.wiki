@@ -46,8 +46,11 @@ Clone the xforge git repository to access (and later receive updates to) the vag
 * Apply any recent development environment changes by running
 
   ```shell
-  cd ~/code/web-xforge/deploy && 
-    ansible-playbook dev-server.playbook.yml --limit localhost --diff
+  cd ~/code/web-xforge/deploy &&
+    git checkout master &&
+    git pull --ff-only &&
+    ansible-playbook dev-server.playbook.yml --limit localhost --diff &&
+    git restore -- ../.config/dotnet-tools.json
   ```
 
 * Start Scripture Forge by running the following.

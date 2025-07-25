@@ -1,21 +1,41 @@
 
-You can do a production build of the backend and frontend locally by running the following in the repository root:
+You can do a production build and run of the backend and frontend locally by doing the following. This blending may fail in various ways. For example, the authentication callback does not complete (but the frontend can still be used).
+
+```bash
+cp src/SIL.XForge.Scripture/ClientApp/src/environments/{environment.ts,environment.prod.ts}
+cp src/SIL.XForge.Scripture/{hosting.Development.json,hosting.json}
+```
+
+Modify `src/SIL.XForge.Scripture/Migrator.cs` to prevent the migrator from failing:
+```diff
+     public static void RunMigrations(string environment)
+     {
++        return;
+```
+
+Copy from `src/SIL.XForge.Scripture/appsettings.Development.json` into `src/SIL.XForge.Scripture/appsettings.json` the following, overwriting the values.
+- Site.Origin
+- Site.SendEmail
+- DataAccess.ConnectionString
+- Realtime.SecurePort
+- BugSnag.ReleaseStage
+- Auth.Domain
+- Auth.ManagementAudience
+- Auth.FrontendClientId
+- Auth.BackendClientId
+- Paratext.HgExe
+- Serval.ApiServer
+- Serval.TokenUrl
+- Kestrel
 
 ```bash
 scripts/build-production
-```
-
-Then you can attempt to run it with:
-
-```bash
+cp ~/.microsoft/usersecrets/4d0606c3-0fc7-4d76-b43b-236485004e81/secrets.json artifacts/app/
 cd artifacts/app
 ./SIL.XForge.Scripture
 ```
 
-Note that the production build won't really run without changing what remote servers it
-connects to. But it may still prove useful for testing certain things.
-
-# Development-build bundle
+## Development-build bundle
 
 You can publish a bundle with development settings, by doing the following. Note that this will fail when dotnet tries to run the angular server (which is not actually done in production). But this might be useful for various investigations.
 
@@ -25,7 +45,7 @@ Modify `scripts/build-production` to add argument:
 +  --self-contained -p:ErrorOnDuplicatePublishOutputFiles=false
 ```
 
-Modify `src/SIL.XForge.Scripture/Migrator.cs` to prevent the method from failing:
+Modify `src/SIL.XForge.Scripture/Migrator.cs` to prevent the migrator from failing:
 ```diff
      public static void RunMigrations(string environment)
      {

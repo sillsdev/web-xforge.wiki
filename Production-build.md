@@ -15,7 +15,7 @@ cd artifacts/app
 Note that the production build won't really run without changing what remote servers it
 connects to. But it may still prove useful for testing certain things.
 
-# Development settings bundle
+# Development-build bundle
 
 You can publish a bundle with development settings, by doing the following. Note that this will fail when dotnet tries to run the angular server (which is not actually done in production). But this might be useful for various investigations.
 

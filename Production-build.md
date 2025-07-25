@@ -13,7 +13,7 @@ Modify `src/SIL.XForge.Scripture/Migrator.cs` to prevent the migrator from faili
 +        return;
 ```
 
-Copy from `src/SIL.XForge.Scripture/appsettings.Development.json` into `src/SIL.XForge.Scripture/appsettings.json` the following, overwriting the values.
+Copy from `src/SIL.XForge.Scripture/appsettings.Development.json` into `src/SIL.XForge.Scripture/appsettings.json` the following, overwriting the values. Don't forget to have commas where necessary for json formatting.
 - Site.Origin
 - Site.SendEmail
 - DataAccess.ConnectionString

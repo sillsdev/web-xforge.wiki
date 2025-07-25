@@ -29,9 +29,10 @@ Copy from `src/SIL.XForge.Scripture/appsettings.Development.json` into `src/SIL.
 - Kestrel
 
 ```bash
-scripts/build-production
-cp ~/.microsoft/usersecrets/4d0606c3-0fc7-4d76-b43b-236485004e81/secrets.json artifacts/app/
-cd artifacts/app
+scripts/build-production &&
+  cp ~/.microsoft/usersecrets/4d0606c3-0fc7-4d76-b43b-236485004e81/secrets.json artifacts/app/
+
+cd artifacts/app &&
 ./SIL.XForge.Scripture
 ```
 

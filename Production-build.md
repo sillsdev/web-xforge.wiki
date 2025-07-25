@@ -1,5 +1,5 @@
 
-You can do a production build and run of the backend and frontend locally by doing the following. This blending may fail in various ways. For example, the authentication callback does not complete (but the frontend can still be used).
+You can do a production build of the backend and frontend locally, and running with development settings, by doing the following. This blending may fail in various ways. For example, the authentication callback does not complete (but the frontend can still be used).
 
 ```bash
 cp src/SIL.XForge.Scripture/ClientApp/src/environments/{environment.ts,environment.prod.ts}
@@ -36,9 +36,9 @@ cd artifacts/app &&
 ./SIL.XForge.Scripture
 ```
 
-## Production build with development settings
+## Development build with dotnet publish
 
-You can make a production build with development settings by doing the following. Note that this will fail when dotnet tries to run the angular server (which is not actually done in production). But this might be useful for various investigations.
+You can run the production build process, but doing a development build, by doing the following. Note that this will fail when dotnet tries to run the angular server (which is not actually done in production). But this might be useful for various investigations.
 
 Modify `scripts/build-production` to add argument:
 ```diff

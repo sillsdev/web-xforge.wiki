@@ -38,7 +38,7 @@ cd artifacts/app &&
 
 ## Development-build bundle
 
-You can publish a bundle with development settings, by doing the following. Note that this will fail when dotnet tries to run the angular server (which is not actually done in production). But this might be useful for various investigations.
+You can make a bundle with development settings, by doing the following. Note that this will fail when dotnet tries to run the angular server (which is not actually done in production). But this might be useful for various investigations.
 
 Modify `scripts/build-production` to add argument:
 ```diff

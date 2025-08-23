@@ -185,7 +185,7 @@ Browse to `http://localhost:5000`
    ```
 
 4. Install [.Net SDK 8.0](https://dotnet.microsoft.com/download/dotnet/8.0)
-5. Install [Node v18](https://nodejs.org/en/download/)
+5. Install [Node v22](https://nodejs.org/en/download/)
 6. Install [FFmpeg v4](https://ffmpeg.org/download.html) executable into the `C:\usr\bin\` directory.
 7. Install a developer editor. [VS Code](https://code.visualstudio.com/download) is recommended (the repo includes VS Code settings).
 8. Install [Mercurial v4.8](https://www.mercurial-scm.org/) (python 2) and copy contents into the `C:\usr\local\bin\` directory.

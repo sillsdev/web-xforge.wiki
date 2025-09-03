@@ -60,6 +60,7 @@ jq --argjson dev "$(cat "$DEV")" '
 ' "$BASE" > "$TMP" && cp "$BASE" "$BASE.bak" && mv "$TMP" "$BASE"
 ```
 
+Build, put secrets into the right place, and run:
 ```bash
 scripts/build-production &&
   cp ~/.microsoft/usersecrets/4d0606c3-0fc7-4d76-b43b-236485004e81/secrets.json artifacts/app/

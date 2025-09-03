@@ -28,6 +28,38 @@ Copy from `src/SIL.XForge.Scripture/appsettings.Development.json` into `src/SIL.
 - Serval.TokenUrl
 - Kestrel
 
+You can do that with jq, such as with these commands:
+
+```bash
+DEV="src/SIL.XForge.Scripture/appsettings.Development.json"
+BASE="src/SIL.XForge.Scripture/appsettings.json"
+TMP="$(mktemp)"
+
+jq --argjson dev "$(cat "$DEV")" '
+  .Site       = (.Site       // {}) |
+  .DataAccess = (.DataAccess // {}) |
+  .Realtime   = (.Realtime   // {}) |
+  .BugSnag    = (.BugSnag    // {}) |
+  .Auth       = (.Auth       // {}) |
+  .Paratext   = (.Paratext   // {}) |
+  .Serval     = (.Serval     // {}) |
+
+  .Site.Origin                 = ($dev.Site.Origin                 // .Site.Origin) |
+  .Site.SendEmail              = ($dev.Site.SendEmail              // .Site.SendEmail) |
+  .DataAccess.ConnectionString = ($dev.DataAccess.ConnectionString // .DataAccess.ConnectionString) |
+  .Realtime.SecurePort         = ($dev.Realtime.SecurePort         // .Realtime.SecurePort) |
+  .BugSnag.ReleaseStage        = ($dev.BugSnag.ReleaseStage        // .BugSnag.ReleaseStage) |
+  .Auth.Domain                 = ($dev.Auth.Domain                 // .Auth.Domain) |
+  .Auth.ManagementAudience     = ($dev.Auth.ManagementAudience     // .Auth.ManagementAudience) |
+  .Auth.FrontendClientId       = ($dev.Auth.FrontendClientId       // .Auth.FrontendClientId) |
+  .Auth.BackendClientId        = ($dev.Auth.BackendClientId        // .Auth.BackendClientId) |
+  .Paratext.HgExe              = ($dev.Paratext.HgExe              // .Paratext.HgExe) |
+  .Serval.ApiServer            = ($dev.Serval.ApiServer            // .Serval.ApiServer) |
+  .Serval.TokenUrl             = ($dev.Serval.TokenUrl             // .Serval.TokenUrl) |
+  .Kestrel                     = ($dev.Kestrel                     // .Kestrel)
+' "$BASE" > "$TMP" && cp "$BASE" "$BASE.bak" && mv "$TMP" "$BASE"
+```
+
 ```bash
 scripts/build-production &&
   cp ~/.microsoft/usersecrets/4d0606c3-0fc7-4d76-b43b-236485004e81/secrets.json artifacts/app/

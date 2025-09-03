@@ -39,7 +39,7 @@ jq --argjson dev "$(cat "$DEV")" '
   .Site       = (.Site       // {}) |
   .DataAccess = (.DataAccess // {}) |
   .Realtime   = (.Realtime   // {}) |
-  .BugSnag    = (.BugSnag    // {}) |
+  .Bugsnag    = (.Bugsnag    // {}) |
   .Auth       = (.Auth       // {}) |
   .Paratext   = (.Paratext   // {}) |
   .Serval     = (.Serval     // {}) |
@@ -48,7 +48,7 @@ jq --argjson dev "$(cat "$DEV")" '
   .Site.SendEmail              = ($dev.Site.SendEmail              // .Site.SendEmail) |
   .DataAccess.ConnectionString = ($dev.DataAccess.ConnectionString // .DataAccess.ConnectionString) |
   .Realtime.SecurePort         = ($dev.Realtime.SecurePort         // .Realtime.SecurePort) |
-  .BugSnag.ReleaseStage        = ($dev.BugSnag.ReleaseStage        // .BugSnag.ReleaseStage) |
+  .Bugsnag.ReleaseStage        = ($dev.Bugsnag.ReleaseStage        // .Bugsnag.ReleaseStage) |
   .Auth.Domain                 = ($dev.Auth.Domain                 // .Auth.Domain) |
   .Auth.ManagementAudience     = ($dev.Auth.ManagementAudience     // .Auth.ManagementAudience) |
   .Auth.FrontendClientId       = ($dev.Auth.FrontendClientId       // .Auth.FrontendClientId) |

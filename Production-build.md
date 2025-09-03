@@ -2,8 +2,9 @@
 You can do a production build of the backend and frontend locally, and running with development settings, by doing the following. This blending may fail in various ways. For example, the authentication callback does not complete (but the frontend can still be used).
 
 ```bash
-cp "$SF_REPO"/src/SIL.XForge.Scripture/ClientApp/src/environments/{environment.ts,environment.prod.ts} &&
-cp "$SF_REPO"/src/SIL.XForge.Scripture/{hosting.Development.json,hosting.json}
+cd "$SF_REPO" &&
+cp src/SIL.XForge.Scripture/ClientApp/src/environments/{environment.ts,environment.prod.ts} &&
+cp src/SIL.XForge.Scripture/{hosting.Development.json,hosting.json}
 ```
 
 Modify `src/SIL.XForge.Scripture/Migrator.cs` to prevent the migrator from failing:
@@ -58,14 +59,15 @@ jq --argjson dev "$(cat "$DEV")" '
   .Serval.ApiServer            = ($dev.Serval.ApiServer            // .Serval.ApiServer) |
   .Serval.TokenUrl             = ($dev.Serval.TokenUrl             // .Serval.TokenUrl) |
   .Kestrel                     = ($dev.Kestrel                     // .Kestrel)
-' "$BASE" > "$TMP" && cp "$BASE" "$BASE.bak" && mv "$TMP" "$BASE"
+' "$BASE" > "$TMP" && mv "$TMP" "$BASE"
 ```
 
 Build, put secrets into the right place, and run:
 ```bash
-"$SF_REPO"/scripts/build-production &&
+cd "$SF_REPO" && 
+  scripts/build-production &&
   cp ~/.microsoft/usersecrets/4d0606c3-0fc7-4d76-b43b-236485004e81/secrets.json artifacts/app/ &&
-  cd "$SF_REPO"/artifacts/app &&
+  cd artifacts/app &&
   ./SIL.XForge.Scripture
 ```
 
@@ -88,6 +90,7 @@ Modify `src/SIL.XForge.Scripture/Migrator.cs` to prevent the migrator from faili
 
 Build and run:
 ```bash
+cd "$SF_REPO"
 CONFIGURATION=Debug ANGULAR_CONFIG=development scripts/build-production
 cd artifacts/app
 ASPNETCORE_ENVIRONMENT=Development ./SIL.XForge.Scripture

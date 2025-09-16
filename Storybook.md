@@ -14,7 +14,15 @@ cd src/SIL.XForge.Scripture/ClientApp
 npm run storybook
 ```
 
-Run Storybook stories/tests headlessly:
+Or to start storybook without opening your web browser:
+
+```
+cd src/SIL.XForge.Scripture/ClientApp
+npm run storybook -- --no-open
+```
+
+
+Run Storybook stories/tests headlessly (you must run storybook first):
 
 ```bash
 cd src/SIL.XForge.Scripture/ClientApp

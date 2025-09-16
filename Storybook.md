@@ -5,6 +5,13 @@ cd src/SIL.XForge.Scripture/ClientApp
 npm install
 ```
 
+If you get an error on missing dependencies, run:
+
+```bash
+cd src/SIL.XForge.Scripture/ClientApp
+sudo npx playwright install-deps
+``
+
 # Usage
 
 Run:
@@ -16,7 +23,7 @@ npm run storybook
 
 Or to start storybook without opening your web browser:
 
-```
+```bash
 cd src/SIL.XForge.Scripture/ClientApp
 npm run storybook -- --no-open
 ```

@@ -10,7 +10,7 @@ If you get an error on missing dependencies, run:
 ```bash
 cd src/SIL.XForge.Scripture/ClientApp
 sudo npx playwright install-deps
-``
+```
 
 # Usage
 

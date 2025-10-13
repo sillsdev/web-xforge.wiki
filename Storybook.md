@@ -42,6 +42,13 @@ cd src/SIL.XForge.Scripture/ClientApp
 npm run test-storybook
 ```
 
+If you receive an error that "It seems that your Storybook instance is not running at: http://127.0.0.1:6006. Are you sure it's running?", try:
+
+```bash
+cd src/SIL.XForge.Scripture/ClientApp
+npm run test-storybook --url http://localhost:6006
+```
+
 # Accessing Storybook
 
 After running Storybook, you can view it via http://localhost:6006/

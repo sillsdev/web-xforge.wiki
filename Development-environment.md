@@ -132,12 +132,6 @@ cd ~/code/web-xforge/deploy &&
   ansible-playbook dev-server.playbook.yml --limit localhost --diff --ask-become-pass
 ```
 
-Instruct SF to use mercurial in /usr/bin:
-```shell
-tee --append ~/.pam_environment <<< 'HG_PATH=/usr/bin/hg'
-export HG_PATH=/usr/bin/hg
-```
-
 Configure MongoDB to listen on ipv6, to prevent error "MongoServerSelectionError: connect ECONNREFUSED ::1:27017", either using the command below, or manually performing what it describes in the below comments.
 ```python
 sudo python3 <<END
@@ -188,7 +182,7 @@ Browse to `http://localhost:5000`
 5. Install [Node v22](https://nodejs.org/en/download/)
 6. Install [FFmpeg v4](https://ffmpeg.org/download.html) executable into the `C:\usr\bin\` directory.
 7. Install a developer editor. [VS Code](https://code.visualstudio.com/download) is recommended (the repo includes VS Code settings).
-8. Install [Mercurial v4.8](https://www.mercurial-scm.org/) (python 2) and copy contents into the `C:\usr\local\bin\` directory.
+8. Install [Mercurial v4.8](https://www.mercurial-scm.org/) (python 2) and copy contents into the `C:\usr\bin\` directory.
 9. Create the following folders, owned by you. You can check for an updated list of folders in `deploy/dependencies.yml`.
 
 - `C:/var/lib/scriptureforge/sync/`

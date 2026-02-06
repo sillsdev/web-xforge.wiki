@@ -166,7 +166,7 @@ Browse to `http://localhost:5000`
 
    `git clone https://github.com/sillsdev/web-xforge`
 
-3. Install [MongoDB v7](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-windows/) as a service.
+3. Install [MongoDB v8](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-windows/) as a service.
 
    Modify the `mongod.cfg` file. The `net` section should use ipv6, as follows. Reboot before running `dotnet run` in a later step.
 
@@ -182,7 +182,7 @@ Browse to `http://localhost:5000`
 5. Install [Node v22](https://nodejs.org/en/download/)
 6. Install [FFmpeg v4](https://ffmpeg.org/download.html) executable into the `C:\usr\bin\` directory.
 7. Install a developer editor. [VS Code](https://code.visualstudio.com/download) is recommended (the repo includes VS Code settings).
-8. Install [Mercurial v4.8](https://www.mercurial-scm.org/) (python 2) and copy contents into the `C:\usr\bin\` directory.
+8. Install [Mercurial v6.1](https://www.mercurial-scm.org/) and copy contents into the `C:\usr\bin\` directory.
 9. Create the following folders, owned by you. You can check for an updated list of folders in `deploy/dependencies.yml`.
 
 - `C:/var/lib/scriptureforge/sync/`

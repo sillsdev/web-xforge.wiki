@@ -13,6 +13,7 @@ Use this wiki to explain development processes, how to run various tooling, etc.
 - [[Debugging on another computer]]
 - [[.NET performance profiling]]
 - [[Debugging Node.JS]]
+- [[Debugging with Visual Studio 2026]]
 
 # Deployment
 

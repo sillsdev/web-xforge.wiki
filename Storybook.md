@@ -46,7 +46,7 @@ If you receive an error that "It seems that your Storybook instance is not runni
 
 ```bash
 cd src/SIL.XForge.Scripture/ClientApp
-npm run test-storybook --url http://localhost:6006
+npm run test-storybook -- --url http://localhost:6006
 ```
 
 # Accessing Storybook

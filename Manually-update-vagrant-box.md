@@ -5,34 +5,35 @@ If re-creating ([[Development-environment#re-create-guest]]) the vagrant guest u
 Use `curl` to download the box on your host. This command can be re-run to resume a download that has failed partway through.
 
 ```bash
-curl --continue-at - --location --fail --show-error --output marksvc-sfdev-1.2.0.box \
-  https://vagrantcloud.com/marksvc/boxes/sfdev/versions/1.2.0/providers/virtualbox/amd64/vagrant.box
+curl --continue-at - --location --fail --show-error \
+  --output marksvc-sfdev-1.3.0.box \
+  https://vagrantcloud.com/marksvc/boxes/sfdev/versions/1.3.0/providers/virtualbox/amd64/vagrant.box
 ```
 
 Verify that the download came thru uncorrupted by doing one of the following:
 
-In Windows, check that this command's output contains `33f4c4026107e8d85673f05c2637de0b0b405ae5a958244779ea7e91f8d09276`:
+In Windows, check that this command's output contains `e050c3087a886d5f842b61935566d94dc825ce4c92dfffbf9dffff3993846c06`:
 ```bash
 certutil -hashfile marksvc-sfdev-1.2.0.box SHA256
 ```
 
 Or in Linux, 
 ```bash
-sha256sum --check <<< "33f4c4026107e8d85673f05c2637de0b0b405ae5a958244779ea7e91f8d09276  marksvc-sfdev-1.2.0.box"
+sha256sum --check <<< "e050c3087a886d5f842b61935566d94dc825ce4c92dfffbf9dffff3993846c06  marksvc-sfdev-1.3.0.box"
 ```
 
 # Create box metadata
 
-Make a `marksvc-sfdev-1.2.0.box.json` file with content:
+Make a `marksvc-sfdev-1.3.0.box.json` file with content:
 ```json
 {
   "name": "marksvc/sfdev",
   "versions": [{
-    "version": "1.2.0",
+    "version": "1.3.0",
     "providers": [{
       "name": "virtualbox",
-      "url": "marksvc-sfdev-1.2.0.box",
-      "checksum": "33f4c4026107e8d85673f05c2637de0b0b405ae5a958244779ea7e91f8d09276",
+      "url": "marksvc-sfdev-1.3.0.box",
+      "checksum": "e050c3087a886d5f842b61935566d94dc825ce4c92dfffbf9dffff3993846c06",
       "checksum_type": "sha256"
     }]
   }]
@@ -43,10 +44,10 @@ Make a `marksvc-sfdev-1.2.0.box.json` file with content:
 
 Run 
 ```bash
-vagrant box add marksvc/sfdev marksvc-sfdev-1.2.0.box.json
+vagrant box add marksvc/sfdev marksvc-sfdev-1.3.0.box.json
 ```
 
-Verify by running the following, replacing `~/code/web-xforge` with the path to your web-xforge repository. It should say it is the latest version, 1.2.0.
+Verify by running the following, replacing `~/code/web-xforge` with the path to your web-xforge repository. It should say it is the latest version, 1.3.0.
 ```bash
 cd ~/code/web-xforge/deploy/vagrant/sfdev
 vagrant box update

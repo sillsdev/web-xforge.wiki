@@ -22,7 +22,7 @@ Scripture Forge has a Docker container, which can be used for running in a devel
 
 ## Windows/Linux: Run from Visual Studio Code
 1. Run the task: docker-compose-up
-2. To debug .NET, use the "Docker .NET Attach (Preview)" configuration
+2. To debug .NET, use the "Docker: Attach to backend dotnet application" configuration
 
 ## Windows: Run from Visual Studio
 1. Change the project dropdown in the Visual Studio toolbar to: "Docker"

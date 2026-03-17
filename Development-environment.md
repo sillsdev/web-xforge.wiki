@@ -73,7 +73,7 @@ If you want to start over with a fresh vagrant guest, or begin using a new versi
   git pull --ff-only
   ```
 
-* Download the latest version of the vagrant box by doing the following from the repository root directory.
+* Download the latest version of the vagrant box by doing the following from the repository root directory on your host.
 
   ```bash
   cd deploy/vagrant/sfdev
@@ -103,8 +103,8 @@ If you want to start over with a fresh vagrant guest, or begin using a new versi
   ```
 
   If you have network trouble updating your vagrant machine version in this way, consider page [[Manually-update-vagrant-box]].
-* From the `deploy/vagrant/sfdev` directory, run `vagrant destroy` on the host computer to delete your vagrant guest computer and all its data.
-* Follow the instructions above to [create](Development-environment#Create-guest) a vagrant guest.
+* From the `deploy/vagrant/sfdev` directory, run `vagrant destroy` on your host computer to delete your vagrant guest computer and all its data.
+* Follow instructions above to [create](Development-environment#Create-guest) a vagrant guest.
 
 Note that in early 2025 some changes to vagrant servers may require a settings change to a file on your host computer. If you have trouble updating your vagrant box, first use these commands on your host to re-write a configuration file's content with no newline at the end of the file, which is important. The first command, `cat` is just to check what the file's content is before we overwrite it. (TODO: What are the equivalent commands in Windows?)
 

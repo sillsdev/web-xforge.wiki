@@ -52,3 +52,5 @@ Verify by running the following from the `web-xforge` repository root directory.
 cd deploy/vagrant/sfdev
 vagrant box update
 ```
+
+You can probably then delete the downloaded `marksvc-sfdev-1.3.0.box` file and the created `marksvc-sfdev-1.3.0.box.json` file.

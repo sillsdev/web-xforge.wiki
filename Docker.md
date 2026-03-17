@@ -119,6 +119,6 @@ docker compose up
     4. In the Recommended list, click "Install" next to Docker
     5. Wait. Next to the C# extension, click "Reload Required"
     6. Click the Run and Debug button in the sidebar
-    7. Click the down arrow in the configuration selector and select "Docker .NET Attach (Preview)"
+    7. Click the down arrow in the configuration selector and select "Docker: Attach to backend dotnet application"
     8. Click the Play button
     9. Select the process "dotnet" from the dropdown that will appear at the top center of the window

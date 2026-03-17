@@ -47,8 +47,8 @@ Run
 vagrant box add marksvc/sfdev marksvc-sfdev-1.3.0.box.json
 ```
 
-Verify by running the following, replacing `~/code/web-xforge` with the path to your web-xforge repository. It should say it is the latest version, 1.3.0.
+Verify by running the following from the `web-xforge` repository root directory. It should say it is the latest version, 1.3.0.
 ```bash
-cd ~/code/web-xforge/deploy/vagrant/sfdev
+cd deploy/vagrant/sfdev
 vagrant box update
 ```

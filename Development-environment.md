@@ -25,26 +25,33 @@ Hardware-assisted virtualization (VT-x or AMD-V) needs to be enabled in your BIO
 Clone the xforge git repository to access (and later receive updates to) the vagrant development machine configuration file:
 
     git clone https://github.com/sillsdev/web-xforge
-    cd web-xforge/deploy/vagrant/sfdev
 
 ## Create guest
 
-* Run `vagrant up`. This will download, initialize, and run the development machine. The machine is about 10GB, so expect the download to take a while.
-* Wait for the provisioning output from `vagrant up` to finish completely before doing anything in the guest.
-* In the guest development machine, check if there is a file on your Desktop called `WARNING-NOT-PROVISIONED.txt`, indicating a problem. If there is, follow the instructions in that file. 
-* In the guest, have a look at the `machine-instructions.txt` file on the desktop. Set local server secrets. 
-* Install security and other updates in the guest by launching Konsole and running the following. The vagrant password is "vagrant".
+* Download, initialize, and run the vagrant machine by running the following in the `web-xforge` repository root directory on your host computer. The machine is about 10GB, so expect the download to take a while.
 
-  ```shell
+  ```bash
+  cd deploy/vagrant/sfdev
+  vagrant up
+  ```
+
+* Wait for the provisioning output from `vagrant up` to finish completely before doing anything in the guest.
+* In the guest vagrant virtual machine, check if there is a file on your Desktop called `WARNING-NOT-PROVISIONED.txt`. If there is, there was a problem. Follow the instructions in that file. 
+* In the guest vagrant virtual machine, have a look at the `machine-instructions.txt` file on the desktop. Set local server secrets. 
+* Install security and other updates in the guest by running the following. The vagrant password is "vagrant".
+
+  ```bash
   sudo apt update && sudo apt upgrade
   ```
 
-  When installing updates, if asked "Add Microsoft apt repository for Visual Studio Code?", you can leave it selected. If asked "GRUB install devices", you can select "/dev/sda2 (.. MB; /boot/efi)..". When asked "Continue without installing GRUB?", you can select the checkbox.
+  When installing updates, 
+  - If asked "Add Microsoft apt repository for Visual Studio Code?", you can leave it selected. 
+  - If asked "GRUB install devices", you can select "/dev/sda2 (.. MB; /boot/efi)..". When asked "Continue without installing GRUB?", you can select the checkbox.
 
 * Reboot the guest to finish applying security updates.
-* Apply any recent development environment changes by running
+* Apply any recent development environment changes by running the following in the guest.
 
-  ```shell
+  ```bash
   cd ~/code/web-xforge/deploy &&
     git checkout master &&
     git pull --ff-only &&
@@ -52,14 +59,14 @@ Clone the xforge git repository to access (and later receive updates to) the vag
     git restore -- ../.config/dotnet-tools.json
   ```
 
-* Start Scripture Forge by running the following.
+* Start Scripture Forge by running the following in the guest.
 
-  ```shell
+  ```bash
   cd ~/code/web-xforge/src/SIL.XForge.Scripture &&
     dotnet run
   ```
 
-* In the guest, browse to http://localhost:5000/projects and log in. Launching Chromium may ask for the computer login password, which is "vagrant".
+* In the guest, browse to http://localhost:5000/projects and log in.
 
 ## Re-create guest
 

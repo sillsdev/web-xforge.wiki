@@ -63,16 +63,46 @@ Clone the xforge git repository to access (and later receive updates to) the vag
 
 ## Re-create guest
 
-If you want to start over with a fresh vagrant guest, you can do the following.
+If you want to start over with a fresh vagrant guest, or begin using a new version of the vagrant guest, you can do the following.
 
-* Update the git repository on your host, such as by doing the following in the web-xforge repository directory on your host:
+* Re-creating the vagrant machine involves destroying its settings and data. Manually copy out any settings and data that you want to keep from your vagrant machine before proceeding.
+* Update the git repository on your host, such as by doing the following in the `web-xforge` repository directory on your host:
 
   ```bash
   git checkout master
   git pull --ff-only
   ```
 
-* Run `vagrant box update` on the host computer, in the `web-xforge/deploy/vagrant/sfdev` directory, to make sure you have the latest update to the vagrant box. Consider page [[Manually-update-vagrant-box]] if you have network trouble with this command.
+* Download the latest version of the vagrant box by doing the following from the repository root directory.
+
+  ```bash
+  cd deploy/vagrant/sfdev
+  vagrant box update
+  ```
+
+  If you have the newest vagrant machine available, it will say something like:
+
+  ```
+      default: Latest installed version: 1.3.0
+  ...
+  ==> default: Box 'marksvc/sfdev' (v1.3.0) is running the latest version.
+  ```
+
+  If you do not have the newest vagrant machine available, it will say something like:
+
+  ```
+      default: Latest installed version: 1.2.0
+  ...
+  ==> default: Updating 'marksvc/sfdev' with provider 'virtualbox' from version
+  ==> default: '1.2.0' to '1.3.0'...
+  ==> default: Loading metadata for box 'https://vagrantcloud.com/api/v2/vagrant/marksvc/sfdev'
+  ==> default: Adding box 'marksvc/sfdev' (v1.3.0) for provider: virtualbox (amd64)
+      default: Downloading: https://vagrantcloud.com/marksvc/boxes/sfdev/versions/1.3.0/providers/virtualbox/amd64/vagrant.box
+      default: Calculating and comparing box checksum...
+  ==> default: Successfully added box 'marksvc/sfdev' (v1.3.0) for 'virtualbox (amd64)'!
+  ```
+
+  If you have network trouble updating your vagrant machine version in this way, consider page [[Manually-update-vagrant-box]].
 * Run `vagrant destroy` on the host computer to delete your vagrant guest computer and all its data.
 * Follow the instructions above to create a vagrant guest.
 

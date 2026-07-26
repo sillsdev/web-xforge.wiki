@@ -25,7 +25,7 @@ Or to start storybook without opening your web browser:
 
 ```bash
 cd src/SIL.XForge.Scripture/ClientApp
-pnpm run storybook -- --no-open
+pnpm run storybook --no-open
 ```
 
 If you are having tests fail in chromatic but pass locally in storybook, run storybook in this way:
@@ -46,7 +46,7 @@ If you receive an error that "It seems that your Storybook instance is not runni
 
 ```bash
 cd src/SIL.XForge.Scripture/ClientApp
-pnpm run test-storybook -- --url http://localhost:6006
+pnpm run test-storybook --url http://localhost:6006
 ```
 
 # Accessing Storybook

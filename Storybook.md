@@ -2,7 +2,7 @@
 
 ```bash
 cd src/SIL.XForge.Scripture/ClientApp
-npm install
+pnpm install
 ```
 
 If you get an error on missing dependencies, run:
@@ -18,35 +18,35 @@ Run:
 
 ```bash
 cd src/SIL.XForge.Scripture/ClientApp
-npm run storybook
+pnpm run storybook
 ```
 
 Or to start storybook without opening your web browser:
 
 ```bash
 cd src/SIL.XForge.Scripture/ClientApp
-npm run storybook -- --no-open
+pnpm run storybook -- --no-open
 ```
 
 If you are having tests fail in chromatic but pass locally in storybook, run storybook in this way:
 
 ```bash
 cd src/SIL.XForge.Scripture/ClientApp
-npm run build-storybook && npx http-server -p 6006 ./storybook-static
+pnpm run build-storybook && npx http-server -p 6006 ./storybook-static
 ```
 
 Run Storybook stories/tests headlessly (you must run storybook first):
 
 ```bash
 cd src/SIL.XForge.Scripture/ClientApp
-npm run test-storybook
+pnpm run test-storybook
 ```
 
 If you receive an error that "It seems that your Storybook instance is not running at: http://127.0.0.1:6006. Are you sure it's running?", try:
 
 ```bash
 cd src/SIL.XForge.Scripture/ClientApp
-npm run test-storybook -- --url http://localhost:6006
+pnpm run test-storybook -- --url http://localhost:6006
 ```
 
 # Accessing Storybook

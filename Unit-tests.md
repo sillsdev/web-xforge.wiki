@@ -17,7 +17,7 @@ To run Node backend unit tests, from the repo root
 
 ```bash
 cd src/RealtimeServer
-npm test
+pnpm test
 ```
 
 [Jest](https://jestjs.io/) is the test framework for the Node backend.
@@ -46,7 +46,7 @@ Run all the front-end unit tests, automatically re-running when you change a fil
 
 ```bash
 cd src/SIL.XForge.Scripture/ClientApp
-npm test
+pnpm test
 ```
 
 Run tests only in a specific spec file, or only in all spec files in a directory, with the following, where PATH is a
@@ -55,10 +55,10 @@ _relative_ path to a file or directory. PATH must be relative to `ClientApp/src`
 
 ```bash
 cd src/SIL.XForge.Scripture/ClientApp/src
-npm test -- --include PATH
+pnpm test -- --include PATH
 ```
 
-`npm test` will monitor and run tests in a Chromium browser window. You can also monitor and run tests headlessly from
+`pnpm test` will monitor and run tests in a Chromium browser window. You can also monitor and run tests headlessly from
 the command line by running
 
 ```bash
@@ -83,7 +83,7 @@ The unit tests for the Angular frontend can be run headlessly on Windows or Linu
 
 ```bash
 cd src/SIL.XForge.Scripture/ClientApp
-npm run test:gha
+pnpm run test:gha
 ```
 
 ***NOTE:** Windows users may need to set the CHROMIUM_BIN environment variable first:*
@@ -96,7 +96,7 @@ set CHROMIUM_BIN=c:\Program Files\Google\Chrome\Application\chrome.exe
 
 The best way to debug Angular unit tests is with Chrome/Chromium.
 
-- Run `npm test` (which will include source maps, `ng test` does not)
+- Run `pnpm test` (which will include source maps, `ng test` does not)
 - When the Chrome/Chromium window appears, press _F12_
 - Click the Sources tab
 - Files might show up under `webpack://` or `context/localhost:dddd/src` or elsewhere, but you can always press Ctrl+P

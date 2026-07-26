@@ -3,7 +3,7 @@ proper formatting, run the following from the repo root, or just use VS Code wit
 
 ```bash
 cd src/SIL.XForge.Scripture/ClientApp/
-npm run prettier
+pnpm run prettier
 ng lint
 ```
 

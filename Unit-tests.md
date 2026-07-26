@@ -55,7 +55,7 @@ _relative_ path to a file or directory. PATH must be relative to `ClientApp/src`
 
 ```bash
 cd src/SIL.XForge.Scripture/ClientApp/src
-pnpm test -- --include PATH
+pnpm test --include PATH
 ```
 
 `pnpm test` will monitor and run tests in a Chromium browser window. You can also monitor and run tests headlessly from

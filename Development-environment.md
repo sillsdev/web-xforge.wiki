@@ -188,8 +188,8 @@ Add developer secrets. Ask another developer how to get these.
 Install build dependencies. Run SF.
 ```shell
 cd ~/code/web-xforge && dotnet tool restore &&
-  cd ~/code/web-xforge/src/RealtimeServer && npm ci &&
-  cd ~/code/web-xforge/src/SIL.XForge.Scripture/ClientApp && npm ci &&
+  cd ~/code/web-xforge/src/RealtimeServer && pnpm ci &&
+  cd ~/code/web-xforge/src/SIL.XForge.Scripture/ClientApp && pnpm ci &&
   cd ~/code/web-xforge && dotnet build &&
   cd ~/code/web-xforge/src/SIL.XForge.Scripture/ && dotnet run
 ```
@@ -228,6 +228,6 @@ Browse to `http://localhost:5000`
 
 10. Add developer secrets. Ask another developer how to get these.
 11. Copy `deploy/files/InternetSettings.xml` to `%localappdata%/Paratext95`. If you have installed Paratext 9, and completed the initial setup on Paratext's first run, then this step may be taken care of for you.
-1. In `src/RealtimeServer`, run `npm ci`
-1. In `src/SIL.XForge.Scripture/ClientApp`, run `npm ci`
+1. In `src/RealtimeServer`, run `pnpm ci`
+1. In `src/SIL.XForge.Scripture/ClientApp`, run `pnpm ci`
 12. In `src/SIL.XForge.Scripture/`, run `dotnet run`. Browse to `http://localhost:5000`.

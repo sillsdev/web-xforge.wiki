@@ -21,7 +21,7 @@ files you wish to test.
 
 ```bash
 cd src/SIL.XForge.Scripture/ClientApp &&
-  pnpm test -- --include src/app/shared/text/text.component.spec.ts --include src/app/translate/editor/editor.component.spec.ts
+  pnpm test --include src/app/shared/text/text.component.spec.ts --include src/app/translate/editor/editor.component.spec.ts
 ```
 
 Launch Chromium/Chrome or Edge with `--remote-debugging-port=9977`, and go to http://localhost:5000/ . For example, in

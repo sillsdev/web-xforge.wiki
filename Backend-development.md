@@ -25,7 +25,7 @@ The Angular app has a dependency on the Node backend NPM package so that it has 
 
 ```bash
 cd src/RealtimeServer/
-npm run build
+pnpm run build
 ```
 
 If a model change is made, then a corresponding data migration should be implemented in the Node backend. A data migration is implemented by following these steps:

@@ -31,7 +31,7 @@ If available, it should give a `Flags:` line with a number of items, including "
 
 # Enabling AVX
 
-It could be that you need to enable AVX in your computer's BIOS.
+It could be that you need to enable AVX in your computer's [BIOS](../Enable-virtualization#get-into-computer-biosuefi).
 
 In Windows, Hyper-V can interfere with AVX in VirtualBox. To disable Hyper-V in the host Windows machine, you can run the following in an elevated command prompt and then reboot your host.
 ```

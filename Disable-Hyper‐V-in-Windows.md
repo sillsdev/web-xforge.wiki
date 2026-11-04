@@ -39,7 +39,7 @@ Check for references to AVX and Hyper-V in your VirtualBox log:
 
 # Enabling AVX
 
-It could be that you need to enable AVX in your computer's [BIOS](../Enable-virtualization#get-into-computer-biosuefi). Reboot and open up your computer's BIOS/UEFI setup. Look for a setting to enable AVX.
+It could be that you need to enable AVX in your computer's ([[BIOS|Enable-virtualization#get-into-computer-biosuefi]]). Reboot and open up your computer's BIOS/UEFI setup. Look for a setting to enable AVX.
 
 In Windows, Hyper-V can interfere with AVX in VirtualBox. To disable Hyper-V in the host Windows machine, you can run the following in an elevated command prompt and then reboot your host.
 ```

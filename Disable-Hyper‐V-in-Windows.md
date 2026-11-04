@@ -29,9 +29,17 @@ lscpu | grep avx
 ```
 If available, it should give a `Flags:` line with a number of items, including "avx" and "avx2". If not available, there will be no output.
 
+Check for references to AVX and Hyper-V in your VirtualBox log:
+
+1. Launch VirtualBox Manager.
+2. Right-click the vagrant machine in the list and choose **Show Log**. Log Viewer opens.
+3. Press Ctrl+F and search for `AVX Support`. The value should be "1 (1)".
+4. Search for `AVX2`. The value may be "1 (1)".
+5. Search for `Hyper-V` to see if there are any problems with Hyper-V being active.
+
 # Enabling AVX
 
-It could be that you need to enable AVX in your computer's [BIOS](../Enable-virtualization#get-into-computer-biosuefi).
+It could be that you need to enable AVX in your computer's [BIOS](../Enable-virtualization#get-into-computer-biosuefi). Reboot and open up your computer's BIOS/UEFI setup. Look for a setting to enable AVX.
 
 In Windows, Hyper-V can interfere with AVX in VirtualBox. To disable Hyper-V in the host Windows machine, you can run the following in an elevated command prompt and then reboot your host.
 ```

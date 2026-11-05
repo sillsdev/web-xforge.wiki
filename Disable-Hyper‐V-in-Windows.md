@@ -1,4 +1,4 @@
-# Need for AVX
+# Need for AVX.
 SF uses MongoDB. MongoDB [requires](https://www.mongodb.com/docs/manual/administration/production-notes/#platform-support-notes) AVX in the CPU.
 
 If AVX is not enabled, or perhaps also by other CPU-level requirements not being met, then you may [1](https://www.mongodb.com/community/forums/t/mongodb-community-5-0-12-illegal-instruction-core-dumped-ubuntu-20-04-5-lts/204332) [2](https://www.mongodb.com/community/forums/search?q=status%3D4%2FILL) see

@@ -1,4 +1,4 @@
-# Need for AVX.
+# Need for AVX
 SF uses MongoDB. MongoDB [requires](https://www.mongodb.com/docs/manual/administration/production-notes/#platform-support-notes) AVX in the CPU.
 
 If AVX is not enabled, or perhaps also by other CPU-level requirements not being met, then you may [1](https://www.mongodb.com/community/forums/t/mongodb-community-5-0-12-illegal-instruction-core-dumped-ubuntu-20-04-5-lts/204332) [2](https://www.mongodb.com/community/forums/search?q=status%3D4%2FILL) see
@@ -46,4 +46,18 @@ To disable Hyper-V in the host Windows machine, you can run the following in an 
 ```
 Disable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V-Hypervisor
 bcdedit /set hypervisorlaunchtype off
+```
+There may be additional benefit by running commands: (?)
+```
+Disable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V-All
+Disable-WindowsOptionalFeature -Online -FeatureName VirtualMachinePlatform
+Disable-WindowsOptionalFeature -Online -FeatureName HypervisorPlatform
+Disable-WindowsOptionalFeature -Online -FeatureName Windows-Hypervisor-Platform
+Disable-WindowsOptionalFeature -Online -FeatureName Containers   
+```
+
+The [article](https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/virtualization-apps-not-work-with-hyper-v) also directs to disable [Credential Guard](https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure) and [Memory Integrity](https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-virtualization-based-protection-of-code-integrity). The following command might be helpful toward that end:  (?)
+```
+Set-ItemProperty -Path "HKLM:\System\CurrentControlSet\Control\DeviceGuard" -Name "EnableVirtualizationBasedSecurity" -Value 0
+Set-ItemProperty -Path "HKLM:\System\CurrentControlSet\Control\DeviceGuard" -Name "RequirePlatformSecurityFeatures" -Value 0   
 ```
